@@ -1,4 +1,4 @@
-# Exercícios — 007 — Estado e comportamento
+# Exercícios - 007 - Estado e comportamento
 
 [← README do conceito](../README.md)
 
@@ -6,8 +6,8 @@ Resolva as atividades antes de consultar os exemplos prontos. Registre sua imple
 
 ## Atividades
 
-- [ ] [001 — Exercício 001](001-exercicio.ts) — Modele um objeto com estado mutável e observe seu comportamento mudar.
-- [ ] [002 — Exercício 002](002-exercicio.ts) — Liste os estados possíveis de um objeto e as transições entre eles.
+- [ ] [001 - Exercício 001](001-exercicio.ts) - Modele um objeto com estado mutável e observe seu comportamento mudar.
+- [ ] [002 - Exercício 002](002-exercicio.ts) - Liste os estados possíveis de um objeto e as transições entre eles.
 
 ## Critérios de conclusão
 

@@ -1,4 +1,4 @@
-# Módulo 001 — Fundamentos da Programação Orientada a Objetos
+# Módulo 001 - Fundamentos da Programação Orientada a Objetos
 
 Introdução aos elementos fundamentais que constituem o paradigma orientado a objetos.
 
@@ -6,17 +6,17 @@ Introdução aos elementos fundamentais que constituem o paradigma orientado a o
 
 ## Objetivo geral
 
-Ao concluir este módulo, você deve ser capaz de explicar o que é um objeto, como classes e instâncias se relacionam e como estado e comportamento são representados em JavaScript e TypeScript — além de distinguir a abordagem orientada a objetos da abordagem procedural.
+Ao concluir este módulo, você deve ser capaz de explicar o que é um objeto, como classes e instâncias se relacionam e como estado e comportamento são representados em JavaScript e TypeScript - além de distinguir a abordagem orientada a objetos da abordagem procedural.
 
 ## Como estudar
 
 Para cada conceito, siga as cinco etapas definidas no README principal:
 
-1. **Teoria** — definição, funcionamento e finalidade em `teoria.md`.
-2. **Exemplos** — implementações em `exemplos/`, em ordem de dificuldade.
-3. **Exercícios** — atividades em `exercicios/`, resolvidas sem consultar os exemplos.
-4. **Análise** — vantagens, limitações e aplicações registradas em `conclusao.md`.
-5. **Conclusão** — síntese individual também em `conclusao.md`.
+1. **Teoria** - definição, funcionamento e finalidade em `teoria.md`.
+2. **Exemplos** - implementações em `exemplos/`, em ordem de dificuldade.
+3. **Exercícios** - atividades em `exercicios/`, resolvidas sem consultar os exemplos.
+4. **Análise** - vantagens, limitações e aplicações registradas em `conclusao.md`.
+5. **Conclusão** - síntese individual também em `conclusao.md`.
 
 > Os arquivos `.ts` são pontos de partida: substitua os comentários pelo seu código.
 
@@ -49,7 +49,7 @@ npm run exec -- biblioteca/MODULO-001-fundamentos/001-oop/exemplos/001-exemplo-b
 
 Percorra os conceitos na ordem da tabela. Cada conceito possui um README com perguntas-guia e uma Checklist de etapas.
 
-Ao final, aplique os conhecimentos na etapa **001 — Modelagem inicial** do projeto integrador (classes, objetos, atributos e métodos).
+Ao final, aplique os conhecimentos na etapa **001 - Modelagem inicial** do projeto integrador (classes, objetos, atributos e métodos).
 
 ## Critérios de conclusão do módulo
 

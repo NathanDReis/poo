@@ -1,4 +1,4 @@
-# 001 — O que é Programação Orientada a Objetos?
+# 001 - O que é Programação Orientada a Objetos?
 
 [← Voltar ao Módulo 001](../README.md)
 
@@ -14,14 +14,14 @@ Compreender o que é o paradigma orientado a objetos e qual problema ele propõe
 
 ## Etapas de estudo
 
-- [ ] [Teoria](teoria.md) — definição, funcionamento e finalidade.
-- [ ] [Exemplos](exemplos/) — implementações em ordem de dificuldade.
+- [ ] [Teoria](teoria.md) - definição, funcionamento e finalidade.
+- [ ] [Exemplos](exemplos/) - implementações em ordem de dificuldade.
   - [ ] [Exemplo básico](exemplos/001-exemplo-basico.ts)
   - [ ] [Exemplo prático](exemplos/002-exemplo-pratico.ts)
   - [ ] [Exemplo avançado](exemplos/003-exemplo-avancado.ts)
-- [ ] [Exercícios](exercicios/README.md) — atividades sem depender dos exemplos.
-- [ ] [Conclusão](conclusao.md) — análise e síntese individual.
+- [ ] [Exercícios](exercicios/README.md) - atividades sem depender dos exemplos.
+- [ ] [Conclusão](conclusao.md) - análise e síntese individual.
 
 ## Próximo conceito
 
-[002 — Paradigmas de programação](../002-paradigmas/README.md) →
+[002 - Paradigmas de programação](../002-paradigmas/README.md) →

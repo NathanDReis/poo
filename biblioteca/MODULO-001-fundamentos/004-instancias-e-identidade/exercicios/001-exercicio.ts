@@ -1,5 +1,5 @@
 /**
- * 004 — Instâncias e identidade dos objetos
+ * 004 - Instâncias e identidade dos objetos
  * Exercício 001
  *
  * Atividade: Crie dois objetos equivalentes e verifique como a linguagem os compara.

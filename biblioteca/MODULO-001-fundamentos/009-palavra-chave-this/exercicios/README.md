@@ -1,4 +1,4 @@
-# Exercícios — 009 — Palavra-chave `this`
+# Exercícios - 009 - Palavra-chave `this`
 
 [← README do conceito](../README.md)
 
@@ -6,8 +6,8 @@ Resolva as atividades antes de consultar os exemplos prontos. Registre sua imple
 
 ## Atividades
 
-- [ ] [001 — Exercício 001](001-exercicio.ts) — Reproduza um caso de perda de contexto de `this`.
-- [ ] [002 — Exercício 002](002-exercicio.ts) — Corrija o problema usando arrow function e, em seguida, usando `bind`.
+- [ ] [001 - Exercício 001](001-exercicio.ts) - Reproduza um caso de perda de contexto de `this`.
+- [ ] [002 - Exercício 002](002-exercicio.ts) - Corrija o problema usando arrow function e, em seguida, usando `bind`.
 
 ## Critérios de conclusão
 

@@ -1,5 +1,5 @@
 /**
- * 008 — Construtores
+ * 008 - Construtores
  * Exercício 001
  *
  * Atividade: Crie uma classe cujo construtor exija todos os dados necessários para um estado válido.

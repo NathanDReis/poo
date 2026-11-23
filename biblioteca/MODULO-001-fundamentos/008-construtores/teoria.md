@@ -1,4 +1,4 @@
-# Teoria — 008 — Construtores
+# Teoria - 008 - Construtores
 
 [← README do conceito](README.md)
 

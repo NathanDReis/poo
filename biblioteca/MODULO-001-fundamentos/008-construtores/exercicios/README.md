@@ -1,4 +1,4 @@
-# Exercícios — 008 — Construtores
+# Exercícios - 008 - Construtores
 
 [← README do conceito](../README.md)
 
@@ -6,8 +6,8 @@ Resolva as atividades antes de consultar os exemplos prontos. Registre sua imple
 
 ## Atividades
 
-- [ ] [001 — Exercício 001](001-exercicio.ts) — Crie uma classe cujo construtor exija todos os dados necessários para um estado válido.
-- [ ] [002 — Exercício 002](002-exercicio.ts) — Implemente valores padrão e parâmetros opcionais em um construtor.
+- [ ] [001 - Exercício 001](001-exercicio.ts) - Crie uma classe cujo construtor exija todos os dados necessários para um estado válido.
+- [ ] [002 - Exercício 002](002-exercicio.ts) - Implemente valores padrão e parâmetros opcionais em um construtor.
 
 ## Critérios de conclusão
 

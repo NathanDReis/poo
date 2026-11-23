@@ -66,232 +66,232 @@ Após o estudo dos conceitos, seus conhecimentos serão aplicados progressivamen
 
 # Estrutura do curso
 
-## Módulo 001 — Fundamentos da Programação Orientada a Objetos
+## Módulo 001 - Fundamentos da Programação Orientada a Objetos
 
 Introdução aos elementos fundamentais que constituem o paradigma orientado a objetos.
 
 **Roteiro do módulo:** [biblioteca/MODULO-001-fundamentos/README.md](biblioteca/MODULO-001-fundamentos/README.md)
 
-- 001 — O que é Programação Orientada a Objetos?
-- 002 — Paradigmas de programação
-- 003 — Classes e objetos
-- 004 — Instâncias e identidade dos objetos
-- 005 — Atributos e propriedades
-- 006 — Métodos e comportamentos
-- 007 — Estado e comportamento
-- 008 — Construtores
-- 009 — Palavra-chave `this`
-- 010 — Protótipos e cadeia de protótipos no JavaScript
-- 011 — Classes no JavaScript e TypeScript
-- 012 — Diferenças entre programação procedural e orientada a objetos
+- 001 - O que é Programação Orientada a Objetos?
+- 002 - Paradigmas de programação
+- 003 - Classes e objetos
+- 004 - Instâncias e identidade dos objetos
+- 005 - Atributos e propriedades
+- 006 - Métodos e comportamentos
+- 007 - Estado e comportamento
+- 008 - Construtores
+- 009 - Palavra-chave `this`
+- 010 - Protótipos e cadeia de protótipos no JavaScript
+- 011 - Classes no JavaScript e TypeScript
+- 012 - Diferenças entre programação procedural e orientada a objetos
 
-## Módulo 002 — Encapsulamento
+## Módulo 002 - Encapsulamento
 
 Estudo do controle de acesso e proteção dos dados e comportamentos de um objeto.
 
-- 001 — Conceito de encapsulamento
-- 002 — Modificadores de acesso
-- 003 — Public, private e protected
-- 004 — Getters e setters
-- 005 — Propriedades readonly
-- 006 — Validação e proteção do estado interno
-- 007 — Invariantes de objetos
-- 008 — Encapsulamento e ocultação de informações
-- 009 — Vantagens e limitações do encapsulamento
+- 001 - Conceito de encapsulamento
+- 002 - Modificadores de acesso
+- 003 - Public, private e protected
+- 004 - Getters e setters
+- 005 - Propriedades readonly
+- 006 - Validação e proteção do estado interno
+- 007 - Invariantes de objetos
+- 008 - Encapsulamento e ocultação de informações
+- 009 - Vantagens e limitações do encapsulamento
 
-## Módulo 003 — Abstração
+## Módulo 003 - Abstração
 
 Estudo da representação de elementos do mundo real e da complexidade de sistemas por meio de modelos simplificados.
 
-- 001 — Conceito de abstração
-- 002 — Identificação de entidades e responsabilidades
-- 003 — Modelagem de objetos
-- 004 — Classes abstratas
-- 005 — Métodos abstratos
-- 006 — Interfaces
-- 007 — Contratos e implementação
-- 008 — Abstração e separação de responsabilidades
-- 009 — Abstração na prática
+- 001 - Conceito de abstração
+- 002 - Identificação de entidades e responsabilidades
+- 003 - Modelagem de objetos
+- 004 - Classes abstratas
+- 005 - Métodos abstratos
+- 006 - Interfaces
+- 007 - Contratos e implementação
+- 008 - Abstração e separação de responsabilidades
+- 009 - Abstração na prática
 
-## Módulo 004 — Herança
+## Módulo 004 - Herança
 
 Estudo do compartilhamento e especialização de características entre classes.
 
-- 001 — Conceito de herança
-- 002 — Relação entre classe base e classe derivada
-- 003 — Herança simples
-- 004 — Palavra-chave extends
-- 005 — Palavra-chave super
-- 006 — Herança de atributos e métodos
-- 007 — Sobrescrita de métodos (override)
-- 008 — Especialização de classes
-- 009 — Herança e cadeia de protótipos
-- 010 — Limitações da herança
-- 011 — Composição em vez de herança
+- 001 - Conceito de herança
+- 002 - Relação entre classe base e classe derivada
+- 003 - Herança simples
+- 004 - Palavra-chave extends
+- 005 - Palavra-chave super
+- 006 - Herança de atributos e métodos
+- 007 - Sobrescrita de métodos (override)
+- 008 - Especialização de classes
+- 009 - Herança e cadeia de protótipos
+- 010 - Limitações da herança
+- 011 - Composição em vez de herança
 
-## Módulo 005 — Polimorfismo
+## Módulo 005 - Polimorfismo
 
 Estudo da capacidade de diferentes objetos responderem de maneiras distintas a uma mesma operação.
 
-- 001 — Conceito de polimorfismo
-- 002 — Polimorfismo por sobrescrita
-- 003 — Polimorfismo por subtipagem
-- 004 — Polimorfismo utilizando interfaces
-- 005 — Polimorfismo utilizando classes abstratas
-- 006 — Polimorfismo e contratos
-- 007 — Sobrecarga de métodos (overload)
-- 008 — Sobrecarga de construtores e suas limitações no TypeScript
-- 009 — Duck typing
-- 010 — Polimorfismo e tipagem estrutural
-- 011 — Aplicações práticas do polimorfismo
+- 001 - Conceito de polimorfismo
+- 002 - Polimorfismo por sobrescrita
+- 003 - Polimorfismo por subtipagem
+- 004 - Polimorfismo utilizando interfaces
+- 005 - Polimorfismo utilizando classes abstratas
+- 006 - Polimorfismo e contratos
+- 007 - Sobrecarga de métodos (overload)
+- 008 - Sobrecarga de construtores e suas limitações no TypeScript
+- 009 - Duck typing
+- 010 - Polimorfismo e tipagem estrutural
+- 011 - Aplicações práticas do polimorfismo
 
-## Módulo 006 — Relacionamentos entre Objetos
+## Módulo 006 - Relacionamentos entre Objetos
 
 Estudo das diferentes formas de relacionamento e colaboração entre objetos.
 
-- 001 — Associação
-- 002 — Associação unidirecional
-- 003 — Associação bidirecional
-- 004 — Agregação
-- 005 — Composição
-- 006 — Dependência
-- 007 — Cardinalidade e multiplicidade
-- 008 — Relacionamentos entre classes
-- 009 — Diferenças entre associação, agregação e composição
-- 010 — Composição de objetos na prática
+- 001 - Associação
+- 002 - Associação unidirecional
+- 003 - Associação bidirecional
+- 004 - Agregação
+- 005 - Composição
+- 006 - Dependência
+- 007 - Cardinalidade e multiplicidade
+- 008 - Relacionamentos entre classes
+- 009 - Diferenças entre associação, agregação e composição
+- 010 - Composição de objetos na prática
 
-## Módulo 007 — Recursos Avançados de POO
+## Módulo 007 - Recursos Avançados de POO
 
 Estudo de recursos da linguagem e técnicas que ampliam as possibilidades de implementação orientada a objetos.
 
-- 001 — Métodos e propriedades estáticas
-- 002 — Palavra-chave static
-- 003 — Classes genéricas
-- 004 — Métodos genéricos
-- 005 — Restrições de tipos (Generic Constraints)
-- 006 — Interfaces genéricas
-- 007 — Tipos utilitários aplicados a objetos
-- 008 — Imutabilidade
-- 009 — Objetos imutáveis
-- 010 — Composição de comportamentos
-- 011 — Mixins
-- 012 — Classes finais e limitações do TypeScript
-- 013 — Métodos e propriedades opcionais
-- 014 — Type Guards e Narrowing em hierarquias de objetos
-- 015 — Tipagem estrutural e compatibilidade de tipos
+- 001 - Métodos e propriedades estáticas
+- 002 - Palavra-chave static
+- 003 - Classes genéricas
+- 004 - Métodos genéricos
+- 005 - Restrições de tipos (Generic Constraints)
+- 006 - Interfaces genéricas
+- 007 - Tipos utilitários aplicados a objetos
+- 008 - Imutabilidade
+- 009 - Objetos imutáveis
+- 010 - Composição de comportamentos
+- 011 - Mixins
+- 012 - Classes finais e limitações do TypeScript
+- 013 - Métodos e propriedades opcionais
+- 014 - Type Guards e Narrowing em hierarquias de objetos
+- 015 - Tipagem estrutural e compatibilidade de tipos
 
-## Módulo 008 — Princípios de Desenvolvimento
+## Módulo 008 - Princípios de Desenvolvimento
 
 Estudo dos princípios que orientam a construção de sistemas organizados, flexíveis e sustentáveis.
 
-- 001 — Princípio da responsabilidade única (SRP)
-- 002 — Princípio aberto/fechado (OCP)
-- 003 — Princípio da substituição de Liskov (LSP)
-- 004 — Princípio da segregação de interfaces (ISP)
-- 005 — Princípio da inversão de dependência (DIP)
-- 006 — SOLID na prática
-- 007 — DRY (Don't Repeat Yourself)
-- 008 — KISS (Keep It Simple, Stupid)
-- 009 — YAGNI (You Aren't Gonna Need It)
-- 010 — Lei de Demeter
-- 011 — Composição sobre herança
-- 012 — Coesão
-- 013 — Acoplamento
-- 014 — Responsabilidade e separação de interesses
+- 001 - Princípio da responsabilidade única (SRP)
+- 002 - Princípio aberto/fechado (OCP)
+- 003 - Princípio da substituição de Liskov (LSP)
+- 004 - Princípio da segregação de interfaces (ISP)
+- 005 - Princípio da inversão de dependência (DIP)
+- 006 - SOLID na prática
+- 007 - DRY (Don't Repeat Yourself)
+- 008 - KISS (Keep It Simple, Stupid)
+- 009 - YAGNI (You Aren't Gonna Need It)
+- 010 - Lei de Demeter
+- 011 - Composição sobre herança
+- 012 - Coesão
+- 013 - Acoplamento
+- 014 - Responsabilidade e separação de interesses
 
-## Módulo 009 — Modelagem e UML
+## Módulo 009 - Modelagem e UML
 
 Estudo da representação visual de sistemas e seus relacionamentos antes e durante a implementação.
 
-- 001 — Introdução à UML
-- 002 — Diagrama de classes
-- 003 — Representação de atributos e métodos
-- 004 — Visibilidade e modificadores
-- 005 — Herança em diagramas
-- 006 — Associação, agregação e composição em diagramas
-- 007 — Dependência entre classes
-- 008 — Multiplicidade e cardinalidade
-- 009 — Diagrama de objetos
-- 010 — Modelagem de sistemas orientados a objetos
-- 011 — Transformação de diagramas em código
+- 001 - Introdução à UML
+- 002 - Diagrama de classes
+- 003 - Representação de atributos e métodos
+- 004 - Visibilidade e modificadores
+- 005 - Herança em diagramas
+- 006 - Associação, agregação e composição em diagramas
+- 007 - Dependência entre classes
+- 008 - Multiplicidade e cardinalidade
+- 009 - Diagrama de objetos
+- 010 - Modelagem de sistemas orientados a objetos
+- 011 - Transformação de diagramas em código
 
-## Módulo 010 — Padrões de Projeto (Design Patterns)
+## Módulo 010 - Padrões de Projeto (Design Patterns)
 
 Estudo de soluções recorrentes para problemas comuns no desenvolvimento de software.
 
 ### Padrões criacionais
 
-- 001 — Factory Method
-- 002 — Abstract Factory
-- 003 — Builder
-- 004 — Singleton
-- 005 — Prototype
+- 001 - Factory Method
+- 002 - Abstract Factory
+- 003 - Builder
+- 004 - Singleton
+- 005 - Prototype
 
 ### Padrões estruturais
 
-- 006 — Adapter
-- 007 — Bridge
-- 008 — Composite
-- 009 — Decorator
-- 010 — Facade
-- 011 — Flyweight
-- 012 — Proxy
+- 006 - Adapter
+- 007 - Bridge
+- 008 - Composite
+- 009 - Decorator
+- 010 - Facade
+- 011 - Flyweight
+- 012 - Proxy
 
 ### Padrões comportamentais
 
-- 013 — Chain of Responsibility
-- 014 — Command
-- 015 — Iterator
-- 016 — Mediator
-- 017 — Memento
-- 018 — Observer
-- 019 — State
-- 020 — Strategy
-- 021 — Template Method
-- 022 — Visitor
+- 013 - Chain of Responsibility
+- 014 - Command
+- 015 - Iterator
+- 016 - Mediator
+- 017 - Memento
+- 018 - Observer
+- 019 - State
+- 020 - Strategy
+- 021 - Template Method
+- 022 - Visitor
 
-## Módulo 011 — Arquitetura e Organização de Software
+## Módulo 011 - Arquitetura e Organização de Software
 
 Estudo da organização de sistemas e da separação de responsabilidades em projetos maiores.
 
-- 001 — Organização de código orientado a objetos
-- 002 — Separação de responsabilidades
-- 003 — Arquitetura em camadas
-- 004 — Camadas de apresentação, aplicação e domínio
-- 005 — Injeção de dependência (DI)
-- 006 — Inversão de controle (IoC)
-- 007 — Containers de dependência
-- 008 — Clean Architecture
-- 009 — Arquitetura Hexagonal (Ports and Adapters)
-- 010 — Domain-Driven Design (DDD)
-- 011 — Entidades e objetos de valor (Value Objects)
-- 012 — Agregados e raízes de agregados
-- 013 — Serviços de domínio
-- 014 — Repositórios e contratos
-- 015 — Eventos de domínio
-- 016 — Organização de projetos escaláveis
+- 001 - Organização de código orientado a objetos
+- 002 - Separação de responsabilidades
+- 003 - Arquitetura em camadas
+- 004 - Camadas de apresentação, aplicação e domínio
+- 005 - Injeção de dependência (DI)
+- 006 - Inversão de controle (IoC)
+- 007 - Containers de dependência
+- 008 - Clean Architecture
+- 009 - Arquitetura Hexagonal (Ports and Adapters)
+- 010 - Domain-Driven Design (DDD)
+- 011 - Entidades e objetos de valor (Value Objects)
+- 012 - Agregados e raízes de agregados
+- 013 - Serviços de domínio
+- 014 - Repositórios e contratos
+- 015 - Eventos de domínio
+- 016 - Organização de projetos escaláveis
 
-## Módulo 012 — Testes, Refatoração e Qualidade de Código
+## Módulo 012 - Testes, Refatoração e Qualidade de Código
 
 Estudo de técnicas para verificar, melhorar e manter sistemas orientados a objetos.
 
-- 001 — Testes de software
-- 002 — Testes unitários
-- 003 — Testes de classes e métodos
-- 004 — Testes de integração
-- 005 — Isolamento de dependências
-- 006 — Mocks, Stubs e Spies
-- 007 — Testes de contratos
-- 008 — Refatoração
-- 009 — Code Smells
-- 010 — Identificação de responsabilidades inadequadas
-- 011 — Redução de acoplamento
-- 012 — Melhoria da coesão
-- 013 — Evolução e manutenção de sistemas orientados a objetos
+- 001 - Testes de software
+- 002 - Testes unitários
+- 003 - Testes de classes e métodos
+- 004 - Testes de integração
+- 005 - Isolamento de dependências
+- 006 - Mocks, Stubs e Spies
+- 007 - Testes de contratos
+- 008 - Refatoração
+- 009 - Code Smells
+- 010 - Identificação de responsabilidades inadequadas
+- 011 - Redução de acoplamento
+- 012 - Melhoria da coesão
+- 013 - Evolução e manutenção de sistemas orientados a objetos
 
 ---
 
-# Projeto integrador — Sistema de Biblioteca
+# Projeto integrador - Sistema de Biblioteca
 
 O projeto integrador consiste no desenvolvimento de um sistema de gerenciamento de biblioteca, construído progressivamente durante o curso.
 
@@ -311,18 +311,18 @@ O objetivo é aplicar os conceitos estudados em um sistema que possua entidades,
 
 | Etapa | Conteúdo aplicado |
 |---|---|
-| 001 — Modelagem inicial | Classes, objetos, atributos e métodos |
-| 002 — Proteção dos dados | Encapsulamento e validações |
-| 003 — Abstração | Interfaces e classes abstratas |
-| 004 — Especialização | Herança e sobrescrita |
-| 005 — Comportamentos | Polimorfismo |
-| 006 — Relacionamentos | Associação, agregação e composição |
-| 007 — Recursos avançados | Generics, static e imutabilidade |
-| 008 — Qualidade | SOLID e demais princípios |
-| 009 — Modelagem | Diagramas UML |
-| 010 — Design Patterns | Aplicação de padrões adequados |
-| 011 — Arquitetura | Camadas, DI e organização do domínio |
-| 012 — Testes e refatoração | Testes, melhorias e manutenção |
+| 001 - Modelagem inicial | Classes, objetos, atributos e métodos |
+| 002 - Proteção dos dados | Encapsulamento e validações |
+| 003 - Abstração | Interfaces e classes abstratas |
+| 004 - Especialização | Herança e sobrescrita |
+| 005 - Comportamentos | Polimorfismo |
+| 006 - Relacionamentos | Associação, agregação e composição |
+| 007 - Recursos avançados | Generics, static e imutabilidade |
+| 008 - Qualidade | SOLID e demais princípios |
+| 009 - Modelagem | Diagramas UML |
+| 010 - Design Patterns | Aplicação de padrões adequados |
+| 011 - Arquitetura | Camadas, DI e organização do domínio |
+| 012 - Testes e refatoração | Testes, melhorias e manutenção |
 
 O projeto deverá evoluir conforme os conhecimentos forem adquiridos, evitando antecipar conceitos que ainda não foram estudados.
 
@@ -429,7 +429,7 @@ As referências utilizadas durante o estudo serão registradas em `docs/referenc
 
 **Documentação principal:**
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
-- [MDN Web Docs — JavaScript](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
+- [MDN Web Docs - JavaScript](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
 - [Node.js Documentation](https://nodejs.org/docs/latest/api/)
 
 ---

@@ -1,4 +1,4 @@
-# Teoria — 006 — Métodos e comportamentos
+# Teoria - 006 - Métodos e comportamentos
 
 [← README do conceito](README.md)
 

@@ -1,4 +1,4 @@
-# Conclusão — 012 — Diferenças entre programação procedural e orientada a objetos
+# Conclusão - 012 - Diferenças entre programação procedural e orientada a objetos
 
 [← README do conceito](README.md)
 
@@ -16,6 +16,6 @@
 
 ## Relação com o projeto integrador
 
-> Como este conceito aparece na etapa 001 — Modelagem inicial do sistema de biblioteca?
+> Como este conceito aparece na etapa 001 - Modelagem inicial do sistema de biblioteca?
 
 ## Próximos passos

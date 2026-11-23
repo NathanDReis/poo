@@ -1,4 +1,4 @@
-# Exercícios — 006 — Métodos e comportamentos
+# Exercícios - 006 - Métodos e comportamentos
 
 [← README do conceito](../README.md)
 
@@ -6,8 +6,8 @@ Resolva as atividades antes de consultar os exemplos prontos. Registre sua imple
 
 ## Atividades
 
-- [ ] [001 — Exercício 001](001-exercicio.ts) — Implemente uma classe com dois métodos que leem e alteram seu estado interno.
-- [ ] [002 — Exercício 002](002-exercicio.ts) — Refatore uma função solta em um método pertencente a um objeto.
+- [ ] [001 - Exercício 001](001-exercicio.ts) - Implemente uma classe com dois métodos que leem e alteram seu estado interno.
+- [ ] [002 - Exercício 002](002-exercicio.ts) - Refatore uma função solta em um método pertencente a um objeto.
 
 ## Critérios de conclusão
 

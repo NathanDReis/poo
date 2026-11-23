@@ -1,5 +1,5 @@
 /**
- * 003 — Classes e objetos
+ * 003 - Classes e objetos
  * Exercício 002
  *
  * Atividade: Identifique, em um código existente, o que é classe e o que é objeto.

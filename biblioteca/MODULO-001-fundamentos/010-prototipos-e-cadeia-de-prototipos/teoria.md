@@ -1,4 +1,4 @@
-# Teoria — 010 — Protótipos e cadeia de protótipos no JavaScript
+# Teoria - 010 - Protótipos e cadeia de protótipos no JavaScript
 
 [← README do conceito](README.md)
 

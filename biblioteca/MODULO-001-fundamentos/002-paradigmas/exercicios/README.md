@@ -1,4 +1,4 @@
-# Exercícios — 002 — Paradigmas de programação
+# Exercícios - 002 - Paradigmas de programação
 
 [← README do conceito](../README.md)
 
@@ -6,8 +6,8 @@ Resolva as atividades antes de consultar os exemplos prontos. Registre sua imple
 
 ## Atividades
 
-- [ ] [001 — Exercício 001](001-exercicio.ts) — Pesquise e liste os paradigmas mais comuns, classificando-os por características principais.
-- [ ] [002 — Exercício 002](002-exercicio.ts) — Escolha um problema simples e descreva como ele seria resolvido em dois paradigmas diferentes.
+- [ ] [001 - Exercício 001](001-exercicio.ts) - Pesquise e liste os paradigmas mais comuns, classificando-os por características principais.
+- [ ] [002 - Exercício 002](002-exercicio.ts) - Escolha um problema simples e descreva como ele seria resolvido em dois paradigmas diferentes.
 
 ## Critérios de conclusão
 

@@ -1,5 +1,5 @@
 /**
- * 011 — Classes no JavaScript e TypeScript
+ * 011 - Classes no JavaScript e TypeScript
  * Exercício 002
  *
  * Atividade: Compile um código TypeScript com classes e inspecione o JavaScript gerado.

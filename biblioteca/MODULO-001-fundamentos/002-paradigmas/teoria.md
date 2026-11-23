@@ -1,4 +1,4 @@
-# Teoria — 002 — Paradigmas de programação
+# Teoria - 002 - Paradigmas de programação
 
 [← README do conceito](README.md)
 

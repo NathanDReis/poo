@@ -1,5 +1,5 @@
 /**
- * 006 — Métodos e comportamentos
+ * 006 - Métodos e comportamentos
  * Exercício 001
  *
  * Atividade: Implemente uma classe com dois métodos que leem e alteram seu estado interno.

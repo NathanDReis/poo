@@ -1,5 +1,5 @@
 /**
- * 002 — Paradigmas de programação
+ * 002 - Paradigmas de programação
  * Exercício 002
  *
  * Atividade: Escolha um problema simples e descreva como ele seria resolvido em dois paradigmas diferentes.

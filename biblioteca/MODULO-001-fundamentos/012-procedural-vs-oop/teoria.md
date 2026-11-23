@@ -1,4 +1,4 @@
-# Teoria — 012 — Diferenças entre programação procedural e orientada a objetos
+# Teoria - 012 - Diferenças entre programação procedural e orientada a objetos
 
 [← README do conceito](README.md)
 

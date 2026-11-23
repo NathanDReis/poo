@@ -1,4 +1,4 @@
-# Teoria — 011 — Classes no JavaScript e TypeScript
+# Teoria - 011 - Classes no JavaScript e TypeScript
 
 [← README do conceito](README.md)
 

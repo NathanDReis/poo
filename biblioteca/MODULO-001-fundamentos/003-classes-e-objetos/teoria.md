@@ -1,4 +1,4 @@
-# Teoria — 003 — Classes e objetos
+# Teoria - 003 - Classes e objetos
 
 [← README do conceito](README.md)
 

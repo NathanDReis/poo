@@ -1,4 +1,4 @@
-# Teoria — 007 — Estado e comportamento
+# Teoria - 007 - Estado e comportamento
 
 [← README do conceito](README.md)
 

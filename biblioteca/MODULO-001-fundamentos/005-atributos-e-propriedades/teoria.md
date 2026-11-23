@@ -1,4 +1,4 @@
-# Teoria — 005 — Atributos e propriedades
+# Teoria - 005 - Atributos e propriedades
 
 [← README do conceito](README.md)
 

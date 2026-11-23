@@ -1,4 +1,4 @@
-# Teoria — 009 — Palavra-chave `this`
+# Teoria - 009 - Palavra-chave `this`
 
 [← README do conceito](README.md)
 

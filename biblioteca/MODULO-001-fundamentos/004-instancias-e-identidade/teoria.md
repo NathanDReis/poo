@@ -1,4 +1,4 @@
-# Teoria — 004 — Instâncias e identidade dos objetos
+# Teoria - 004 - Instâncias e identidade dos objetos
 
 [← README do conceito](README.md)
 

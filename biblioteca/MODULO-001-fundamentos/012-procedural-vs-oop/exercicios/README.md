@@ -1,4 +1,4 @@
-# Exercícios — 012 — Diferenças entre programação procedural e orientada a objetos
+# Exercícios - 012 - Diferenças entre programação procedural e orientada a objetos
 
 [← README do conceito](../README.md)
 
@@ -6,8 +6,8 @@ Resolva as atividades antes de consultar os exemplos prontos. Registre sua imple
 
 ## Atividades
 
-- [ ] [001 — Exercício 001](001-exercicio.ts) — Implemente um mesmo problema nas duas abordagens e compare o resultado.
-- [ ] [002 — Exercício 002](002-exercicio.ts) — Liste critérios para escolher entre programação procedural e orientada a objetos em um projeto.
+- [ ] [001 - Exercício 001](001-exercicio.ts) - Implemente um mesmo problema nas duas abordagens e compare o resultado.
+- [ ] [002 - Exercício 002](002-exercicio.ts) - Liste critérios para escolher entre programação procedural e orientada a objetos em um projeto.
 
 ## Critérios de conclusão
 

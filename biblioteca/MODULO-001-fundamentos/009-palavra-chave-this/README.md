@@ -1,4 +1,4 @@
-# 009 — Palavra-chave `this`
+# 009 - Palavra-chave `this`
 
 [← Voltar ao Módulo 001](../README.md)
 
@@ -14,14 +14,14 @@ Entender como a referência ao objeto atual funciona e quais são suas armadilha
 
 ## Etapas de estudo
 
-- [ ] [Teoria](teoria.md) — definição, funcionamento e finalidade.
-- [ ] [Exemplos](exemplos/) — implementações em ordem de dificuldade.
+- [ ] [Teoria](teoria.md) - definição, funcionamento e finalidade.
+- [ ] [Exemplos](exemplos/) - implementações em ordem de dificuldade.
   - [ ] [Exemplo básico](exemplos/001-exemplo-basico.ts)
   - [ ] [Exemplo prático](exemplos/002-exemplo-pratico.ts)
   - [ ] [Exemplo avançado](exemplos/003-exemplo-avancado.ts)
-- [ ] [Exercícios](exercicios/README.md) — atividades sem depender dos exemplos.
-- [ ] [Conclusão](conclusao.md) — análise e síntese individual.
+- [ ] [Exercícios](exercicios/README.md) - atividades sem depender dos exemplos.
+- [ ] [Conclusão](conclusao.md) - análise e síntese individual.
 
 ## Próximo conceito
 
-[010 — Protótipos e cadeia de protótipos no JavaScript](../010-prototipos-e-cadeia-de-prototipos/README.md) →
+[010 - Protótipos e cadeia de protótipos no JavaScript](../010-prototipos-e-cadeia-de-prototipos/README.md) →
