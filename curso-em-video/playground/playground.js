@@ -1,6 +1,9 @@
 // Playground interativo das aulas.
 // Mostra o código da classe, um console parecido com o DevTools e um "palco"
 // onde cada objeto criado ganha uma representação visual que reage às mudanças.
+// Classes sem `view` usam a view padrão, que mostra um card com os dados do objeto.
+
+import { padraoView } from "./views/padrao.js";
 
 const GLOBAIS_INICIAIS = new Set(Object.keys(window));
 
@@ -12,7 +15,7 @@ const TOKENS =
 
 const CLASSES_TOKEN = ["pg-com", "pg-str", "pg-kw", "pg-num", "pg-priv"];
 
-function escapar(texto) {
+export function escapar(texto) {
     return String(texto)
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
@@ -38,7 +41,7 @@ export function destacar(codigo) {
 }
 
 // Lê atributos públicos e getters (inclusive os que expõem campos privados).
-function propriedades(obj) {
+export function propriedades(obj) {
     const props = Object.entries(obj);
     const vistos = new Set(props.map(([chave]) => chave));
     let proto = Object.getPrototypeOf(obj);
@@ -59,7 +62,7 @@ function propriedades(obj) {
     return props;
 }
 
-function formatar(valor, profundidade = 0) {
+export function formatar(valor, profundidade = 0) {
     if (valor === undefined) return span("pg-muted", "undefined");
     if (valor === null) return span("pg-muted", "null");
 
@@ -108,7 +111,9 @@ function prepararCodigo(codigo) {
 }
 
 export function criarPlayground({ alvo, classes, exemplos = [] }) {
-    const registros = classes.map(({ classe, view }) => {
+    const registros = classes.map((item) => {
+        // Aceita `{ classe, view }`, `{ classe }` ou a própria classe.
+        const { classe, view = padraoView } = typeof item === "function" ? { classe: item } : item;
         const instancias = [];
         const proxy = new Proxy(classe, {
             construct(alvoClasse, args, novoAlvo) {
@@ -257,21 +262,52 @@ export function criarPlayground({ alvo, classes, exemplos = [] }) {
     // Palco
     const cartoes = new Map();
 
+    // Procura, a partir das variáveis globais, quem ainda aponta para cada objeto.
+    // Segue arrays e atributos públicos até alguns níveis (ex.: `lista[0]`, `banco.conta`).
+    // Campos privados (#) não são visíveis daqui de fora.
     function nomesDasVariaveis() {
         const nomes = new Map();
+        let fila = [];
+
         for (const chave of Object.keys(window)) {
             if (GLOBAIS_INICIAIS.has(chave)) continue;
-            const valor = window[chave];
-            if (valor && typeof valor === "object" && !nomes.has(valor)) nomes.set(valor, chave);
+            fila.push([window[chave], chave]);
         }
+
+        for (let nivel = 0; nivel < 4 && fila.length; nivel++) {
+            const proxima = [];
+            for (const [valor, caminho] of fila) {
+                if (!valor || typeof valor !== "object" || nomes.has(valor)) continue;
+                nomes.set(valor, caminho);
+                for (const [chave, filho] of Object.entries(valor)) {
+                    const sufixo = Array.isArray(valor) ? `[${chave}]` : `.${chave}`;
+                    proxima.push([filho, caminho + sufixo]);
+                }
+            }
+            fila = proxima;
+        }
+
         return nomes;
+    }
+
+    // Tempo que um objeto sem referência fica no palco antes de sair.
+    const ESPERA_COLETA = 5000;
+
+    // O palco é o último a segurar o objeto: ao soltar, o garbage collector pode recolhê-lo.
+    function coletar(objeto, cartao, instancias) {
+        cartoes.delete(objeto);
+        instancias.splice(instancias.indexOf(objeto), 1);
+        cartao.figura.classList.add("pg-saindo");
+        cartao.figura.addEventListener("animationend", () => cartao.figura.remove(), { once: true });
+        console.info(`Um objeto ${objeto.constructor.name} ficou sem referência e saiu do palco.`);
     }
 
     function renderizar() {
         const nomes = nomesDasVariaveis();
+        const agora = Date.now();
 
         for (const { classe, view, instancias } of registros) {
-            for (const objeto of instancias) {
+            for (const objeto of [...instancias]) {
                 let cartao = cartoes.get(objeto);
 
                 if (!cartao) {
@@ -287,12 +323,25 @@ export function criarPlayground({ alvo, classes, exemplos = [] }) {
                     const elemento = view.criar();
                     figura.querySelector(".pg-figure").append(elemento);
                     palco.append(figura);
-                    cartao = { figura, elemento, nome: figura.querySelector(".pg-name") };
+                    cartao = { figura, elemento, nome: figura.querySelector(".pg-name"), orfaoDesde: null };
                     cartoes.set(objeto, cartao);
                 }
 
-                const nome = nomes.get(objeto) ?? "(sem variável)";
-                if (cartao.nome.textContent !== nome) cartao.nome.textContent = nome;
+                const nome = nomes.get(objeto);
+
+                if (nome === undefined) {
+                    cartao.orfaoDesde ??= agora;
+                    if (agora - cartao.orfaoDesde >= ESPERA_COLETA) {
+                        coletar(objeto, cartao, instancias);
+                        continue;
+                    }
+                } else {
+                    cartao.orfaoDesde = null;
+                }
+
+                cartao.figura.classList.toggle("pg-orfao", nome === undefined);
+                const rotulo = nome ?? "sem referência";
+                if (cartao.nome.textContent !== rotulo) cartao.nome.textContent = rotulo;
 
                 try {
                     view.atualizar(cartao.elemento, objeto);

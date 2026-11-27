@@ -71,6 +71,46 @@
     }
 }
 
+/* Objeto sem nenhuma variável apontando para ele: logo sai do palco. */
+.pg-card {
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.pg-orfao {
+    border-style: dashed;
+    opacity: 0.55;
+    filter: grayscale(1);
+}
+
+.pg-orfao .pg-name {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.pg-orfao::after {
+    content: "Nenhuma variável aponta para este objeto. O garbage collector pode recolhê-lo.";
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.pg-saindo {
+    animation: pg-sair 0.4s ease forwards;
+}
+
+@keyframes pg-sair {
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pg-saindo {
+        animation-duration: 0.01s;
+    }
+}
+
 /* Console */
 .pg-console {
     margin-top: 14px;
@@ -427,6 +467,32 @@
 
 .conta-saldo {
     display: inline-block;
+}
+
+/* View padrão: card com os dados do objeto */
+.padrao {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--bg);
+    font-size: 0.9rem;
+}
+
+.padrao dt {
+    color: var(--ink-peach);
+}
+
+.padrao dd {
+    margin: 0;
+    word-break: break-word;
+}
+
+.padrao .padrao-vazio {
+    grid-column: 1 / -1;
+    color: var(--muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
