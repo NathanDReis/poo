@@ -8,6 +8,7 @@ export class ContaBanco {
     constructor(dono) {
         this.#saldo = 0;
         this.#status = false;
+        this.dono = dono;
     }
 
     get numConta() {
@@ -40,15 +41,25 @@ export class ContaBanco {
             return;
         }
 
-        if (!["CC","CP"].includes(tipo.toUpperCase())) {
+        tipo = String(tipo).toUpperCase();
+
+        if (!["CC","CP"].includes(tipo)) {
             throw new Error("O tipo deve ser Conta Corrente (CC) ou Conta Poupança (CP). Use a abreviação.");
+        }
+
+        if (this.tipo) {
+            console.log("O bônus só existe na primeira abertura de conta.");
+            console.log("Não é possível alterar o tipo da conta após ela ter sido criada.");
         }
 
         const valor = this.tipo ? 0 : tipo === "CC" ? 50 : 150;
         this.#tipo = this.tipo ?? tipo;
         this.#status = true;
-        this.depositar(valor);
-        this.#numConta = Math.floor((Math.random() * 9999) + 1000);
+        this.#numConta = this.numConta ?? Math.floor((Math.random() * 9000) + 1000);
+
+        if (valor > 0) {
+            this.depositar(valor);
+        }
     }
 
     fecharConta() {
@@ -59,20 +70,25 @@ export class ContaBanco {
 
         if (this.saldo > 0) {
             throw new Error("A conta ainda possui saldo disponível para resgate.");
-            return;
-        } 
+        }
 
         if (this.saldo < 0) {
             throw new Error("A conta está em débito com o banco.");
-            return;
         }
 
         this.#status = false;
     }
 
     depositar(valor) {
-        if (!this.status || valor < 0) {
-            throw new Error("Não foi possível depositar. Verifique sua conta. O valor pode estar abaixo de 0.");
+        if (!this.status) {
+            console.log("Sua conta está desativada.");
+            return;
+        }
+
+        valor = +valor;
+
+        if (!Number.isFinite(valor) || valor <= 0) {
+            throw new Error("Informe um valor numérico maior que zero.");
         }
 
         this.#saldo += valor;
@@ -81,10 +97,17 @@ export class ContaBanco {
     sacar(valor) {
         if (!this.status) {
             console.log("Sua conta está desativada.");
+            return;
         }
+
+        valor = +valor;
 
         if (valor > this.saldo) {
             throw new Error("O valor pode ter excedido seu saldo.");
+        }
+
+        if (!Number.isFinite(valor) || valor <= 0) {
+            throw new Error("Informe um valor numérico maior que zero.");
         }
 
         this.#saldo -= valor;
@@ -92,7 +115,7 @@ export class ContaBanco {
 
     pagarMensal() {
         if (!this.status) {
-            console.log("Sua conta está desativada, não é necessário pagar a mensalidade.");
+            console.log("Sua conta está desativada.");
             return;
         }
 
