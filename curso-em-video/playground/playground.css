@@ -469,6 +469,62 @@
     display: inline-block;
 }
 
+/* View: conta-banco (aula 05) */
+.conta-banco {
+    transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.conta-status {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+    color: var(--ink-mint);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.conta-tipo,
+.conta-numero {
+    font-size: 0.85rem;
+    color: color-mix(in srgb, var(--text) 75%, transparent);
+}
+
+.conta-numero {
+    margin-bottom: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.conta-tipo {
+    margin-top: 40px;
+    font-weight: 700;
+}
+
+.conta-dono {
+    margin-top: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.85rem;
+}
+
+.conta-banco.fechada {
+    filter: grayscale(1);
+    opacity: 0.7;
+}
+
+.conta-banco.fechada .conta-status {
+    color: var(--muted);
+}
+
+.conta-banco.negativo .conta-saldo {
+    color: var(--ink-error);
+}
+
 /* View padrão: card com os dados do objeto */
 .padrao {
     display: grid;

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO - Aula 05</title>
+    <link rel="stylesheet" href="../global.css">
+    <link rel="stylesheet" href="../playground/playground.css">
+</head>
+<body>
+
+    <main class="max-width">
+        <a class="back" href="../index.html">← Voltar ao sumário</a>
+
+        <h1>Aula 05 - Exemplo Prático com Objeto</h1>
+
+        <p class="opacity bold">
+            Nesta aula teórica e prática, o professor Gustavo Guanabara apresenta um exercício de
+            Programação Orientada a Objetos (POO) usando o exemplo de uma conta bancária.
+        </p>
+
+        <h2>Pontos principais do vídeo:</h2>
+
+        <ul>
+            <li>
+                <span class="bold">Modelagem da Classe</span>: O professor define a classe
+                <code>ContaBanco</code>, com os atributos número da conta, tipo, dono, saldo e status,
+                e os métodos abrir conta, fechar conta, depositar, sacar e pagar mensalidade.
+            </li>
+            <li>
+                <span class="bold">Regras de Negócio</span>: São definidas regras específicas, como
+                saldos iniciais diferentes para Conta Corrente (CC) e Conta Poupança (CP), e as
+                condições para permitir saques, depósitos e o fechamento da conta.
+                <ul>
+                    <li>Ao abrir, a CC ganha R$ 50 e a CP ganha R$ 150.</li>
+                    <li>A mensalidade custa R$ 12 na CC e R$ 20 na CP.</li>
+                    <li>Só é possível depositar, sacar ou pagar a mensalidade com a conta aberta.</li>
+                    <li>O saque só acontece se houver saldo suficiente.</li>
+                    <li>A conta só pode ser fechada com saldo zerado: nem dinheiro, nem débito.</li>
+                </ul>
+            </li>
+            <li>
+                <span class="bold">Implementação</span>: O vídeo orienta a criação dos métodos
+                especiais (getters, setters e construtor) e a lógica dos métodos da conta, escrita
+                primeiro em formato de algoritmo.
+            </li>
+            <li>
+                <span class="bold">Objetivo</span>: Praticar a solução em algoritmo antes de passar
+                para linguagens como PHP ou Java, consolidando o paradigma de objetos.
+            </li>
+        </ul>
+
+        <p class="note">
+            No diagrama, <code>numConta</code> é público, <code>tipo</code> é protegido e
+            <code>dono</code>, <code>saldo</code> e <code>status</code> são privados. JavaScript não
+            tem <code>protected</code>, então o jeito mais próximo é usar um campo privado (<code>#</code>).
+        </p>
+
+        <section id="playground"></section>
+    </main>
+
+</body>
+<script type="module" src="./js/main.js"></script>
+</html>
