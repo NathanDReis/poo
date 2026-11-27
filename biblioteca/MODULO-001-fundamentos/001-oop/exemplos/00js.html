@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Object-oriented JavaScript example</title>
+</head>
+
+<body>
+    <p>This example requires you to enter commands in your browser's JavaScript console (see <a
+            href="https://developer.mozilla.org/en-US/docs/Learn/Common_questions/What_are_browser_developer_tools">What
+            are browser developer tools</a> for more information).</p>
+
+    <script>
+        // no console do navegador pode consultar pessoa e suas propriedades e métodos.
+        var pessoa = {
+            nome: {
+                primeiro: "Bob", 
+                ultimo: "Smith",
+
+            },
+            idade: 32,
+            sexo: "masculino",
+            interesses: ["música", "esquiar"],
+            bio: function() {
+                alert(
+                    this.nome[0] +
+                        " " +
+                        this.nome[1] +
+                        " tem " +
+                        this.idade +
+                        " anos de idade. Ele gosta de " +
+                        this.interesses[0] +
+                        " e " +
+                        this.interesses[1] +
+                        ".",
+                );
+            },
+            saudacao: function() {
+                alert("Oi! Eu sou " + this.nome[0] + ".");
+            },
+        };
+
+        function Person (first, last, age, gender, interests) {
+            this.first = first;
+            this.last = last;
+            this.age = age;
+            this.gender = gender;
+            this.interests = interests;
+        }
+        const person1 = new Person("Bob", "Smith", 32, "male", ["music", "skiing"]);
+
+        // https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain#using_prototypes_in_javascript
+        function Graph() {
+            this.vertexes = [];
+            this.edges = [];
+        }
+    
+        Graph.prototype = {
+            addVertex: function (v) {
+                this.vertexes.push(v);
+            },
+        };
+
+        var g = new Graph();
+    </script>
+</body>
+
+</html>
