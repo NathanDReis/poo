@@ -24,4 +24,8 @@ export class ContaBancaria {
 
         return valor;
     }
+
+    get saldo() {
+        return this.#saldo;
+    }
 }
