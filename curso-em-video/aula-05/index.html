@@ -52,9 +52,8 @@
 
         <p class="note">
             No diagrama, <code>numConta</code> é público, <code>tipo</code> é protegido e
-            <code>dono</code>, <code>saldo</code> e <code>status</code> são privados. No TypeScript isso
-            vira <code>public</code>, <code>protected</code> e <code>private</code>. Os atributos usam
-            o prefixo <code>_</code> para não colidir com os getters de mesmo nome.
+            <code>dono</code>, <code>saldo</code> e <code>status</code> são privados. JavaScript não
+            tem <code>protected</code>, então o jeito mais próximo é usar um campo privado (<code>#</code>).
         </p>
 
         <section id="playground"></section>

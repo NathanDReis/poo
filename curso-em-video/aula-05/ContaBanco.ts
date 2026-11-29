@@ -1,39 +1,43 @@
 type TipoConta = "CC" | "CP";
 
 export class ContaBanco {
-    public numConta?: number;
-    protected _tipo?: TipoConta;
-    private _dono?: string;
-    private _saldo: number;
-    private _status: boolean;
+    #numConta?: number;
+    #tipo?: TipoConta;
+    #dono?: string;
+    #saldo: number;
+    #status: boolean;
 
     constructor(dono?: string) {
-        this._saldo = 0;
-        this._status = false;
+        this.#saldo = 0;
+        this.#status = false;
         this.dono = dono;
     }
 
-    public get tipo(): TipoConta | undefined {
-        return this._tipo;
+    get numConta(): number | undefined {
+        return this.#numConta;
     }
 
-    public get dono(): string | undefined {
-        return this._dono;
+    get tipo(): TipoConta | undefined {
+        return this.#tipo;
     }
 
-    public set dono(dono: string | undefined) {
-        this._dono = dono;
+    get dono(): string | undefined {
+        return this.#dono;
     }
 
-    public get saldo(): number {
-        return this._saldo;
+    set dono(dono: string | undefined) {
+        this.#dono = dono;
     }
 
-    public get status(): boolean {
-        return this._status;
+    get saldo(): number {
+        return this.#saldo;
     }
 
-    public abrirConta(tipo: TipoConta): void {
+    get status(): boolean {
+        return this.#status;
+    }
+
+    abrirConta(tipo: TipoConta): void {
         if (this.status) {
             console.log("Sua conta já está aberta");
             return;
@@ -52,16 +56,16 @@ export class ContaBanco {
         }
 
         const valor = this.tipo ? 0 : tipoInformado === "CC" ? 50 : 150;
-        this._tipo = this.tipo ?? tipoInformado;
-        this._status = true;
-        this.numConta = this.numConta ?? Math.floor(Math.random() * 9000 + 1000);
+        this.#tipo = this.tipo ?? tipoInformado;
+        this.#status = true;
+        this.#numConta = this.numConta ?? Math.floor(Math.random() * 9000 + 1000);
 
         if (valor > 0) {
             this.depositar(valor);
         }
     }
 
-    public fecharConta(): void {
+    fecharConta(): void {
         if (!this.status) {
             console.log("Sua conta já está fechada.");
             return;
@@ -75,10 +79,10 @@ export class ContaBanco {
             throw new Error("A conta está em débito com o banco.");
         }
 
-        this._status = false;
+        this.#status = false;
     }
 
-    public depositar(valor: number): void {
+    depositar(valor: number): void {
         if (!this.status) {
             console.log("Sua conta está desativada.");
             return;
@@ -90,10 +94,10 @@ export class ContaBanco {
             throw new Error("Informe um valor numérico maior que zero.");
         }
 
-        this._saldo += valor;
+        this.#saldo += valor;
     }
 
-    public sacar(valor: number): void {
+    sacar(valor: number): void {
         if (!this.status) {
             console.log("Sua conta está desativada.");
             return;
@@ -109,16 +113,16 @@ export class ContaBanco {
             throw new Error("Informe um valor numérico maior que zero.");
         }
 
-        this._saldo -= valor;
+        this.#saldo -= valor;
     }
 
-    public pagarMensal(): void {
+    pagarMensal(): void {
         if (!this.status) {
             console.log("Sua conta está desativada.");
             return;
         }
 
         const mensalidade = this.tipo === "CC" ? 12 : 20;
-        this._saldo -= mensalidade;
+        this.#saldo -= mensalidade;
     }
 }

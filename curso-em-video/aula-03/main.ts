@@ -8,10 +8,11 @@ criarPlayground({
     fontes: ["./ContaBancaria.ts"],
     exemplos: [
         "const conta = new ContaBancaria()",
+        "conta.saldo",
         "conta.depositar(3)",
         "conta.sacar(2)",
         "conta.sacar(100)",
         "conta.depositar(-5)",
-        "conta.saldo",
+        "conta.#saldo",
     ],
 });

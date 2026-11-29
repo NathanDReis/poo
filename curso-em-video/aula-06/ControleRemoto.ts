@@ -1,11 +1,51 @@
-import type { Controlador } from "./Controlador.ts";
+import { Controlador } from "./Controlador";
 
 export class ControleRemoto implements Controlador {
+    private _volume: number;
+    private _ligado: boolean;
+    private _tocando: boolean;
+    private _mudo: boolean;
+
+    constructor() {
+        this._volume = 50;
+        this._ligado = false;
+        this._tocando = false;
+        this._mudo = false;
+    }
+
+    get volume(): number {
+        return this._volume;
+    }
+    private set volume(valor: number) {
+        this._volume += valor;
+    }
+
+    get ligado(): boolean {
+        return this._ligado;
+    }
+    private set ligado(valor) {
+        this._ligado = valor;
+    } 
+
+    get tocando(): boolean {
+        return this._tocando;
+    }
+    private set tocando(valor) {
+        this._tocando = valor;
+    }
+
+    get mudo(): boolean {
+        return this._mudo;
+    }
+    private set mudo(valor) {
+        this._mudo = valor;
+    }
+
     ligar(): void {
-        throw new Error("Method not implemented.");
+        this._ligado = true;
     }
     desligar(): void {
-        throw new Error("Method not implemented.");
+        this.ligado = false;
     }
     abrirMenu(): void {
         throw new Error("Method not implemented.");
@@ -14,22 +54,22 @@ export class ControleRemoto implements Controlador {
         throw new Error("Method not implemented.");
     }
     maisVolume(): void {
-        throw new Error("Method not implemented.");
+        this.volume += 5;
     }
     menosVolume(): void {
-        throw new Error("Method not implemented.");
+        this.volume -= 5;
     }
     ligarMudo(): void {
-        throw new Error("Method not implemented.");
+        this.mudo = true;
     }
     desligarMudo(): void {
-        throw new Error("Method not implemented.");
+        this.mudo = false;
     }
     play(): void {
-        throw new Error("Method not implemented.");
+        this.tocando = true;
     }
     pause(): void {
-        throw new Error("Method not implemented.");
+        this.tocando = false;
     }
-    
+
 }

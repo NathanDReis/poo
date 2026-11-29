@@ -232,3 +232,12 @@ code {
 .back:hover {
     color: var(--text);
 }
+
+/* Nota com mais de um bloco */
+.note > p:last-child {
+    margin-bottom: 0;
+}
+
+.note ul {
+    gap: 8px;
+}

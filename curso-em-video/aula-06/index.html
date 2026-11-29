@@ -52,6 +52,26 @@
             </li>
         </ul>
 
+        <div class="note">
+            <p>
+                <span class="bold">Observação:</span> a partir desta aula, o privado passa a ser o
+                <code>private</code> do TypeScript, e não mais o <code>#</code> do JavaScript usado
+                nas aulas anteriores. A troca é para estudo: o foco é a escrita, que fica igual à do
+                Java e do PHP do curso.
+            </p>
+            <ul>
+                <li>
+                    <code>private</code>: a validação é feita pelo compilador (editor e
+                    <code>npm run typecheck</code>). No JavaScript gerado ele vira uma propriedade
+                    comum, então em execução continua acessível.
+                </li>
+                <li>
+                    <code>#</code>: privado também em execução. Bloqueia o acesso no console e em
+                    produção. É mais comum quando o código roda sem compilador, em JavaScript puro.
+                </li>
+            </ul>
+        </div>
+
         <p class="note">
             No TypeScript, <code>Controlador</code> é uma <code>interface</code> de verdade e
             <code>ControleRemoto</code> usa <code>implements Controlador</code>. Se faltar algum
