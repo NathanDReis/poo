@@ -1,25 +1,29 @@
 export class ContaBancaria {
-    #saldo = 0.0;
+    private _saldo: number;
 
     constructor() {
-        this.#saldo = 0.0;
+        this._saldo = 0.0;
     }
 
-    depositar(valor) {
+    public get saldo(): number {
+        return this._saldo;
+    }
+
+    public depositar(valor: number): void {
         if (valor < 0) {
             throw new Error("Não conseguimos depositar este valor.");
         }
 
-        this.#saldo += valor;
+        this._saldo += valor;
         console.log(`Valor ${valor} depositado.`);
     }
 
-    sacar(valor) {
-        if (this.#saldo < valor) {
+    public sacar(valor: number): number {
+        if (this._saldo < valor) {
             throw new Error("Este valor excede o saldo disponível.");
         }
 
-        this.#saldo -= valor;
+        this._saldo -= valor;
         console.log(`Valor ${valor} sacado.`);
 
         return valor;

@@ -525,6 +525,148 @@
     color: var(--ink-error);
 }
 
+/* View: controle remoto (aula 06) */
+.tv {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.tv-moldura {
+    position: relative;
+    width: 100%;
+    padding: 10px 10px 18px;
+    border-radius: 14px;
+    background: var(--text);
+}
+
+.tv-tela {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #24232b;
+    transition: background 0.4s ease;
+}
+
+.tv.ligada .tv-tela {
+    background: linear-gradient(135deg, var(--lavender), var(--sky), var(--mint));
+    background-size: 200% 200%;
+}
+
+.tv.ligada.tocando .tv-tela {
+    animation: tv-imagem 4s ease infinite;
+}
+
+@keyframes tv-imagem {
+    50% { background-position: 100% 100%; }
+}
+
+.tv-icone,
+.tv-mudo,
+.tv-volume {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.tv.ligada .tv-icone {
+    opacity: 1;
+    font-size: 1.8rem;
+    color: color-mix(in srgb, var(--text) 75%, transparent);
+}
+
+.tv-mudo {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    padding: 0 8px;
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--ink-error);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tv.ligada.muda .tv-mudo {
+    opacity: 1;
+}
+
+.tv-volume {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    display: flex;
+    gap: 3px;
+}
+
+.tv-volume span {
+    flex: 1;
+    height: 6px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.tv-volume span.cheio {
+    background: var(--text);
+}
+
+.tv.ligada .tv-volume {
+    opacity: 0.85;
+}
+
+.tv.ligada.mexeu .tv-volume {
+    animation: tv-volume 0.6s ease;
+}
+
+@keyframes tv-volume {
+    30% { transform: translateY(-3px); opacity: 1; }
+}
+
+.tv-led {
+    position: absolute;
+    right: 14px;
+    bottom: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-error);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tv.ligada .tv-led {
+    background: #7fe0a8;
+    box-shadow: 0 0 6px #7fe0a8;
+}
+
+.tv-pe {
+    width: 30%;
+    height: 8px;
+    margin-top: -10px;
+    border-radius: 0 0 8px 8px;
+    background: var(--text);
+}
+
+.tv-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-self: stretch;
+}
+
+.tv-tags span {
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
 /* View padrão: card com os dados do objeto */
 .padrao {
     display: grid;
@@ -557,4 +699,13 @@
         animation: none !important;
         transition: none !important;
     }
+}
+
+/* Nome do arquivo acima de cada código-fonte */
+.pg-file {
+    margin: 0;
+    padding: 4px 18px 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
 }

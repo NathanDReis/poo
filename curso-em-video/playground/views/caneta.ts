@@ -1,7 +1,17 @@
 // Representação visual de uma caneta.
 // Lê os atributos `modelo`, `cor`, `carga` (0 a 100), `ponta` e `tampada`.
 
-const CORES = {
+import type { View } from "../playground.ts";
+
+interface CanetaVisivel {
+    modelo?: string;
+    cor?: string;
+    carga?: number;
+    ponta?: number;
+    tampada?: boolean;
+}
+
+const CORES: Record<string, string> = {
     azul: "#7fa8d9",
     vermelho: "#e58b8b",
     verde: "#8cc7a5",
@@ -19,19 +29,19 @@ const CORES = {
     marrom: "#b8957a",
 };
 
-function resolverCor(cor) {
+function resolverCor(cor: unknown): string {
     const chave = String(cor ?? "").trim().toLowerCase();
     if (CORES[chave]) return CORES[chave];
     if (chave && CSS.supports("color", chave)) return chave;
     return "#cfcdd6";
 }
 
-function encurtar(texto, limite = 20) {
+function encurtar(texto: unknown, limite = 20): string {
     const valor = String(texto ?? "");
     return valor.length > limite ? `${valor.slice(0, limite - 1)}…` : valor;
 }
 
-export const canetaView = {
+export const canetaView: View<CanetaVisivel> = {
     criar() {
         const el = document.createElement("div");
         el.className = "caneta";
@@ -63,14 +73,14 @@ export const canetaView = {
 
         el.style.setProperty("--cor", resolverCor(caneta.cor));
         el.classList.toggle("destampada", !caneta.tampada);
-        const modelo = el.querySelector(".caneta-modelo");
+        const modelo = el.querySelector(".caneta-modelo")!;
         if (modelo.textContent !== encurtar(caneta.modelo)) modelo.textContent = encurtar(caneta.modelo);
         // A tinta some da esquerda para a direita: o que resta fica perto da ponta.
         const largura = (172 * carga) / 100;
-        const tinta = el.querySelector(".caneta-carga");
+        const tinta = el.querySelector<SVGRectElement>(".caneta-carga")!;
         tinta.style.x = `${56 + 172 - largura}px`;
         tinta.style.width = `${largura}px`;
-        el.querySelector("svg").setAttribute(
+        el.querySelector("svg")!.setAttribute(
             "aria-label",
             `Caneta ${caneta.modelo ?? ""} ${caneta.cor ?? ""}, ${caneta.tampada ? "tampada" : "destampada"}`,
         );
@@ -82,14 +92,14 @@ export const canetaView = {
             void el.offsetWidth;
             el.classList.add("rabiscando");
         }
-        el.dataset.carga = carga;
+        el.dataset.carga = String(carga);
 
         const tags = [
             caneta.tampada ? "tampada" : "destampada",
             `carga ${carga}%`,
             `ponta ${caneta.ponta ?? "?"}`,
         ];
-        const tagsEl = el.querySelector(".caneta-tags");
+        const tagsEl = el.querySelector<HTMLElement>(".caneta-tags")!;
         if (tagsEl.dataset.tags !== tags.join("|")) {
             tagsEl.dataset.tags = tags.join("|");
             tagsEl.replaceChildren(...tags.map((tag) => Object.assign(document.createElement("span"), { textContent: tag })));

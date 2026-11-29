@@ -1,10 +1,12 @@
 // Representação padrão, usada quando a classe não tem uma view própria.
 // Mostra um card com os atributos públicos e os getters do objeto.
 // Campos privados (#campo) só aparecem se houver um getter para eles.
+// Atributos `private` e `protected` do TypeScript aparecem, porque em JavaScript
+// eles viram propriedades comuns.
 
-import { escapar, propriedades, formatar } from "../playground.js";
+import { escapar, propriedades, formatar, type View } from "../playground.ts";
 
-export const padraoView = {
+export const padraoView: View<object> = {
     criar() {
         const el = document.createElement("dl");
         el.className = "padrao";

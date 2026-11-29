@@ -1,11 +1,11 @@
 export class Caneta {
-    modelo = "Caneta";
-    cor = "azul";
-    ponta = 0.5;
-    carga = 100;
-    tampada = false;
+    public modelo: string = "Caneta";
+    public cor: string = "azul";
+    public ponta: number = 0.5;
+    public carga: number = 100;
+    public tampada: boolean = false;
 
-    rabiscar() {
+    public rabiscar(): void {
         if (this.tampada) {
             console.error("ERRO! Não posso rabiscar com a caneta tampada.");
             return;
@@ -20,15 +20,15 @@ export class Caneta {
         console.log("Estou rabiscando...");
     }
 
-    tampar() {
+    public tampar(): void {
         this.tampada = true;
     }
 
-    destampar() {
+    public destampar(): void {
         this.tampada = false;
     }
 
-    recarregar() {
+    public recarregar(): void {
         this.carga = 100;
     }
 }

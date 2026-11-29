@@ -10,7 +10,9 @@
   },
   "scripts": {
     "exec": "tsx",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p curso-em-video --noEmit",
+    "build:cev": "tsc -p curso-em-video",
+    "dev:cev": "tsc -p curso-em-video --watch"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

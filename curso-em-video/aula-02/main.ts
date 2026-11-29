@@ -1,10 +1,11 @@
-import { Caneta } from "./Caneta.js";
-import { criarPlayground } from "../../playground/playground.js";
-import { canetaView } from "../../playground/views/caneta.js";
+import { Caneta } from "./Caneta.ts";
+import { criarPlayground } from "../playground/playground.ts";
+import { canetaView } from "../playground/views/caneta.ts";
 
 criarPlayground({
-    alvo: document.querySelector("#playground"),
+    alvo: document.querySelector<HTMLElement>("#playground"),
     classes: [{ classe: Caneta, view: canetaView }],
+    fontes: ["./Caneta.ts"],
     exemplos: [
         "const caneta = new Caneta()",
         'caneta.cor = "vermelho"',

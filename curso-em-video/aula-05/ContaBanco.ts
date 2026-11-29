@@ -1,49 +1,48 @@
-export class ContaBanco {
-    #numConta;
-    #tipo;
-    #dono;
-    #saldo;
-    #status;
+type TipoConta = "CC" | "CP";
 
-    constructor(dono) {
-        this.#saldo = 0;
-        this.#status = false;
+export class ContaBanco {
+    public numConta?: number;
+    protected _tipo?: TipoConta;
+    private _dono?: string;
+    private _saldo: number;
+    private _status: boolean;
+
+    constructor(dono?: string) {
+        this._saldo = 0;
+        this._status = false;
         this.dono = dono;
     }
 
-    get numConta() {
-        return this.#numConta;
+    public get tipo(): TipoConta | undefined {
+        return this._tipo;
     }
 
-    get tipo() {
-        return this.#tipo;
+    public get dono(): string | undefined {
+        return this._dono;
     }
 
-    get dono() {
-        return this.#dono;
+    public set dono(dono: string | undefined) {
+        this._dono = dono;
     }
 
-    set dono(dono) {
-        this.#dono = dono;
+    public get saldo(): number {
+        return this._saldo;
     }
 
-    get saldo() {
-        return this.#saldo;
+    public get status(): boolean {
+        return this._status;
     }
 
-    get status() {
-        return this.#status;
-    }
-
-    abrirConta(tipo) {
+    public abrirConta(tipo: TipoConta): void {
         if (this.status) {
             console.log("Sua conta já está aberta");
             return;
         }
 
-        tipo = String(tipo).toUpperCase();
+        // O console do playground não checa tipos, então a validação continua aqui.
+        const tipoInformado = String(tipo).toUpperCase();
 
-        if (!["CC","CP"].includes(tipo)) {
+        if (tipoInformado !== "CC" && tipoInformado !== "CP") {
             throw new Error("O tipo deve ser Conta Corrente (CC) ou Conta Poupança (CP). Use a abreviação.");
         }
 
@@ -52,17 +51,17 @@ export class ContaBanco {
             console.log("Não é possível alterar o tipo da conta após ela ter sido criada.");
         }
 
-        const valor = this.tipo ? 0 : tipo === "CC" ? 50 : 150;
-        this.#tipo = this.tipo ?? tipo;
-        this.#status = true;
-        this.#numConta = this.numConta ?? Math.floor((Math.random() * 9000) + 1000);
+        const valor = this.tipo ? 0 : tipoInformado === "CC" ? 50 : 150;
+        this._tipo = this.tipo ?? tipoInformado;
+        this._status = true;
+        this.numConta = this.numConta ?? Math.floor(Math.random() * 9000 + 1000);
 
         if (valor > 0) {
             this.depositar(valor);
         }
     }
 
-    fecharConta() {
+    public fecharConta(): void {
         if (!this.status) {
             console.log("Sua conta já está fechada.");
             return;
@@ -76,31 +75,31 @@ export class ContaBanco {
             throw new Error("A conta está em débito com o banco.");
         }
 
-        this.#status = false;
+        this._status = false;
     }
 
-    depositar(valor) {
+    public depositar(valor: number): void {
         if (!this.status) {
             console.log("Sua conta está desativada.");
             return;
         }
 
-        valor = +valor;
+        valor = Number(valor);
 
         if (!Number.isFinite(valor) || valor <= 0) {
             throw new Error("Informe um valor numérico maior que zero.");
         }
 
-        this.#saldo += valor;
+        this._saldo += valor;
     }
 
-    sacar(valor) {
+    public sacar(valor: number): void {
         if (!this.status) {
             console.log("Sua conta está desativada.");
             return;
         }
 
-        valor = +valor;
+        valor = Number(valor);
 
         if (valor > this.saldo) {
             throw new Error("O valor pode ter excedido seu saldo.");
@@ -110,16 +109,16 @@ export class ContaBanco {
             throw new Error("Informe um valor numérico maior que zero.");
         }
 
-        this.#saldo -= valor;
+        this._saldo -= valor;
     }
 
-    pagarMensal() {
+    public pagarMensal(): void {
         if (!this.status) {
             console.log("Sua conta está desativada.");
             return;
         }
 
         const mensalidade = this.tipo === "CC" ? 12 : 20;
-        this.#saldo -= mensalidade;
+        this._saldo -= mensalidade;
     }
 }

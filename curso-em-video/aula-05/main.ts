@@ -1,10 +1,11 @@
-import { ContaBanco } from "./ContaBanco.js";
-import { criarPlayground } from "../../playground/playground.js";
-import { contaBancoView } from "../../playground/views/conta-banco.js";
+import { ContaBanco } from "./ContaBanco.ts";
+import { criarPlayground } from "../playground/playground.ts";
+import { contaBancoView } from "../playground/views/conta-banco.ts";
 
 criarPlayground({
-    alvo: document.querySelector("#playground"),
+    alvo: document.querySelector<HTMLElement>("#playground"),
     classes: [{ classe: ContaBanco, view: contaBancoView }],
+    fontes: ["./ContaBanco.ts"],
     exemplos: [
         "const p1 = new ContaBanco()",
         "p1.dono = 'Jubileu'",

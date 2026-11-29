@@ -3,30 +3,77 @@
 // onde cada objeto criado ganha uma representação visual que reage às mudanças.
 // Classes sem `view` usam a view padrão, que mostra um card com os dados do objeto.
 
-import { padraoView } from "./views/padrao.js";
+import { padraoView } from "./views/padrao.ts";
 
+// Representação visual de um objeto no palco.
+export interface View<T = any> {
+    criar(): HTMLElement;
+    atualizar(el: HTMLElement, objeto: T): void;
+}
+
+type Construtor = new (...args: any[]) => object;
+
+export interface ClasseNoPalco {
+    classe: Construtor;
+    view?: View;
+}
+
+interface OpcoesPlayground {
+    alvo: HTMLElement | null;
+    classes: Array<ClasseNoPalco | Construtor>;
+    // Arquivos .ts mostrados em "Código da classe", relativos à página da aula.
+    fontes?: string[];
+    exemplos?: string[];
+}
+
+interface Registro {
+    classe: Construtor;
+    view: View;
+    instancias: object[];
+}
+
+interface Cartao {
+    figura: HTMLElement;
+    elemento: HTMLElement;
+    nome: HTMLElement;
+    orfaoDesde: number | null;
+}
+
+const globais = window as unknown as Record<string, unknown>;
 const GLOBAIS_INICIAIS = new Set(Object.keys(window));
 
 // Liga cada classe exposta no console (um Proxy) à classe original.
-const CLASSES_ORIGINAIS = new WeakMap();
+const CLASSES_ORIGINAIS = new WeakMap<Function, Function>();
 
-const TOKENS =
-    /(\/\/.*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(class|extends|constructor|return|if|else|this|new|throw|get|set|static|export|import|from|const|let|var|function|true|false|null|undefined)\b|(\b\d+(?:\.\d+)?\b)|(#[A-Za-z_$][\w$]*)/g;
+const PALAVRAS = [
+    "class", "extends", "implements", "interface", "abstract", "constructor", "super", "return",
+    "if", "else", "for", "of", "in", "this", "new", "throw", "get", "set", "static", "readonly",
+    "public", "private", "protected", "override", "export", "import", "from", "const", "let", "var",
+    "function", "type", "void", "number", "string", "boolean", "any", "unknown", "never",
+    "true", "false", "null", "undefined",
+].join("|");
+
+const TOKENS = new RegExp(
+    String.raw`(\/\/.*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|` +
+        "`(?:\\\\.|[^`\\\\])*`" +
+        String.raw`)|\b(${PALAVRAS})\b|(\b\d+(?:\.\d+)?\b)|(#[A-Za-z_$][\w$]*)`,
+    "g",
+);
 
 const CLASSES_TOKEN = ["pg-com", "pg-str", "pg-kw", "pg-num", "pg-priv"];
 
-export function escapar(texto) {
+export function escapar(texto: unknown): string {
     return String(texto)
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;");
 }
 
-function span(classe, texto) {
+function span(classe: string, texto: string): string {
     return `<span class="${classe}">${escapar(texto)}</span>`;
 }
 
-export function destacar(codigo) {
+export function destacar(codigo: string): string {
     let html = "";
     let ultimo = 0;
 
@@ -41,8 +88,9 @@ export function destacar(codigo) {
 }
 
 // Lê atributos públicos e getters (inclusive os que expõem campos privados).
-export function propriedades(obj) {
-    const props = Object.entries(obj);
+export function propriedades(obj: object): Array<[string, unknown]> {
+    const alvo = obj as Record<string, unknown>;
+    const props: Array<[string, unknown]> = Object.entries(obj);
     const vistos = new Set(props.map(([chave]) => chave));
     let proto = Object.getPrototypeOf(obj);
 
@@ -51,7 +99,7 @@ export function propriedades(obj) {
             if (!desc.get || vistos.has(chave)) continue;
             vistos.add(chave);
             try {
-                props.push([chave, obj[chave]]);
+                props.push([chave, alvo[chave]]);
             } catch {
                 // getter que lança erro é ignorado
             }
@@ -62,7 +110,7 @@ export function propriedades(obj) {
     return props;
 }
 
-export function formatar(valor, profundidade = 0) {
+export function formatar(valor: unknown, profundidade = 0): string {
     if (valor === undefined) return span("pg-muted", "undefined");
     if (valor === null) return span("pg-muted", "null");
 
@@ -77,11 +125,11 @@ export function formatar(valor, profundidade = 0) {
         case "symbol":
             return span("pg-muted", valor.toString());
         case "function": {
-            if (CLASSES_ORIGINAIS.has(valor)) valor = CLASSES_ORIGINAIS.get(valor);
-            const fonte = Function.prototype.toString.call(valor);
+            const funcao = CLASSES_ORIGINAIS.get(valor) ?? valor;
+            const fonte = Function.prototype.toString.call(funcao);
             return fonte.startsWith("class")
-                ? `${span("pg-kw", "class")} ${escapar(valor.name)}`
-                : `${span("pg-kw", "ƒ")} ${escapar(valor.name || "anônima")}()`;
+                ? `${span("pg-kw", "class")} ${escapar(funcao.name)}`
+                : `${span("pg-kw", "ƒ")} ${escapar(funcao.name || "anônima")}()`;
         }
     }
 
@@ -92,12 +140,13 @@ export function formatar(valor, profundidade = 0) {
         return `[${valor.map((item) => formatar(item, profundidade + 1)).join(", ")}]`;
     }
 
-    const nome = valor.constructor?.name;
+    const objeto = valor as object;
+    const nome = objeto.constructor?.name;
     const prefixo = nome && nome !== "Object" ? `${escapar(nome)} ` : "";
 
     if (profundidade > 1) return `${prefixo}{…}`;
 
-    const corpo = propriedades(valor)
+    const corpo = propriedades(objeto)
         .map(([chave, v]) => `${span("pg-key", chave)}: ${formatar(v, profundidade + 1)}`)
         .join(", ");
 
@@ -106,24 +155,44 @@ export function formatar(valor, profundidade = 0) {
 
 // Faz `const` e `let` do topo virarem `var`, para as variáveis
 // continuarem existindo entre um comando e outro (como no DevTools).
-function prepararCodigo(codigo) {
+function prepararCodigo(codigo: string): string {
     return codigo.replace(/(^|[;\n])(\s*)(?:const|let)\s+/g, "$1$2var ");
 }
 
-export function criarPlayground({ alvo, classes, exemplos = [] }) {
-    const registros = classes.map((item) => {
+// Busca o código-fonte .ts para mostrar com os tipos e modificadores originais.
+async function mostrarFontes(destino: HTMLElement, fontes: string[]): Promise<void> {
+    const blocos = await Promise.all(
+        fontes.map(async (caminho) => {
+            const nome = caminho.split("/").pop() ?? caminho;
+            try {
+                const resposta = await fetch(caminho);
+                if (!resposta.ok) throw new Error(String(resposta.status));
+                const codigo = (await resposta.text()).trimEnd();
+                return `<p class="pg-file">${escapar(nome)}</p><pre>${destacar(codigo)}</pre>`;
+            } catch {
+                return `<p class="pg-file">${escapar(nome)}</p><pre class="pg-muted">Não foi possível carregar o arquivo.</pre>`;
+            }
+        }),
+    );
+    destino.innerHTML = blocos.join("");
+}
+
+export function criarPlayground({ alvo, classes, fontes = [], exemplos = [] }: OpcoesPlayground): void {
+    if (!alvo) throw new Error("Elemento do playground não encontrado.");
+
+    const registros: Registro[] = classes.map((item) => {
         // Aceita `{ classe, view }`, `{ classe }` ou a própria classe.
         const { classe, view = padraoView } = typeof item === "function" ? { classe: item } : item;
-        const instancias = [];
+        const instancias: object[] = [];
         const proxy = new Proxy(classe, {
             construct(alvoClasse, args, novoAlvo) {
-                const objeto = Reflect.construct(alvoClasse, args, novoAlvo);
+                const objeto = Reflect.construct(alvoClasse, args, novoAlvo) as object;
                 instancias.push(objeto);
                 return objeto;
             },
         });
         CLASSES_ORIGINAIS.set(proxy, classe);
-        window[classe.name] = proxy;
+        globais[classe.name] = proxy;
         return { classe, view, instancias };
     });
 
@@ -133,6 +202,11 @@ export function criarPlayground({ alvo, classes, exemplos = [] }) {
         <p class="pg-intro">
             Digite comandos no console abaixo ou no DevTools do navegador. Cada objeto
             criado aparece no palco e reage às mudanças nos seus atributos.
+        </p>
+        <p class="pg-intro">
+            O console executa o JavaScript gerado pelo TypeScript. Tipos, interfaces e os
+            modificadores <code>private</code> e <code>protected</code> só são checados no editor
+            e no <code>npm run typecheck</code>, então aqui eles não bloqueiam nada.
         </p>
 
         <div class="pg-stage">
@@ -155,21 +229,27 @@ export function criarPlayground({ alvo, classes, exemplos = [] }) {
 
         <details class="pg-code" open>
             <summary>Código da classe</summary>
-            ${registros
-                .map(({ classe }) => `<pre>${destacar(Function.prototype.toString.call(classe))}</pre>`)
-                .join("")}
+            <div class="pg-sources">
+                ${registros
+                    .map(({ classe }) => `<pre>${destacar(Function.prototype.toString.call(classe))}</pre>`)
+                    .join("")}
+            </div>
         </details>
     `;
 
-    const palco = alvo.querySelector(".pg-stage");
-    const vazio = alvo.querySelector(".pg-empty");
-    const log = alvo.querySelector(".pg-log");
-    const chips = alvo.querySelector(".pg-chips");
-    const form = alvo.querySelector(".pg-input");
-    const campo = form.querySelector("textarea");
+    if (fontes.length) {
+        void mostrarFontes(alvo.querySelector<HTMLElement>(".pg-sources")!, fontes);
+    }
+
+    const palco = alvo.querySelector<HTMLElement>(".pg-stage")!;
+    const vazio = alvo.querySelector<HTMLElement>(".pg-empty")!;
+    const log = alvo.querySelector<HTMLElement>(".pg-log")!;
+    const chips = alvo.querySelector<HTMLElement>(".pg-chips")!;
+    const form = alvo.querySelector<HTMLFormElement>(".pg-input")!;
+    const campo = form.querySelector("textarea")!;
 
     // Console
-    function escrever(tipo, html) {
+    function escrever(tipo: string, html: string): void {
         const linha = document.createElement("div");
         linha.className = `pg-line ${tipo}`;
         linha.innerHTML = `<span class="pg-line-text">${html}</span>`;
@@ -177,19 +257,19 @@ export function criarPlayground({ alvo, classes, exemplos = [] }) {
         log.scrollTop = log.scrollHeight;
     }
 
-    const tiposConsole = { log: "log", info: "log", warn: "aviso", error: "erro" };
-    for (const [metodo, tipo] of Object.entries(tiposConsole)) {
+    const tiposConsole = { log: "log", info: "log", warn: "aviso", error: "erro" } as const;
+    for (const [metodo, tipo] of Object.entries(tiposConsole) as Array<[keyof typeof tiposConsole, string]>) {
         const original = console[metodo].bind(console);
-        console[metodo] = (...args) => {
+        console[metodo] = (...args: unknown[]) => {
             original(...args);
             escrever(tipo, args.map((a) => (typeof a === "string" ? escapar(a) : formatar(a))).join(" "));
         };
     }
 
-    const historico = [];
+    const historico: string[] = [];
     let posicao = 0;
 
-    function executar(codigo) {
+    function executar(codigo: string): void {
         if (!codigo.trim()) return;
 
         escrever("entrada", destacar(codigo));
@@ -197,16 +277,17 @@ export function criarPlayground({ alvo, classes, exemplos = [] }) {
         posicao = historico.length;
 
         try {
-            const resultado = (0, eval)(prepararCodigo(codigo));
+            const resultado: unknown = (0, eval)(prepararCodigo(codigo));
             escrever("saida", formatar(resultado));
         } catch (erro) {
-            escrever("erro", escapar(`Uncaught ${erro.name}: ${erro.message}`));
+            const { name, message } = erro instanceof Error ? erro : new Error(String(erro));
+            escrever("erro", escapar(`Uncaught ${name}: ${message}`));
         }
 
         renderizar();
     }
 
-    function ajustarAltura() {
+    function ajustarAltura(): void {
         campo.style.height = "auto";
         campo.style.height = `${campo.scrollHeight}px`;
     }
@@ -250,32 +331,32 @@ export function criarPlayground({ alvo, classes, exemplos = [] }) {
         chips.append(botao);
     }
 
-    alvo.querySelector("[data-limpar]").addEventListener("click", () => {
+    alvo.querySelector("[data-limpar]")!.addEventListener("click", () => {
         log.replaceChildren();
         campo.focus();
     });
 
     log.addEventListener("click", () => {
-        if (!getSelection().toString()) campo.focus();
+        if (!getSelection()?.toString()) campo.focus();
     });
 
     // Palco
-    const cartoes = new Map();
+    const cartoes = new Map<object, Cartao>();
 
     // Procura, a partir das variáveis globais, quem ainda aponta para cada objeto.
     // Segue arrays e atributos públicos até alguns níveis (ex.: `lista[0]`, `banco.conta`).
     // Campos privados (#) não são visíveis daqui de fora.
-    function nomesDasVariaveis() {
-        const nomes = new Map();
-        let fila = [];
+    function nomesDasVariaveis(): Map<object, string> {
+        const nomes = new Map<object, string>();
+        let fila: Array<[unknown, string]> = [];
 
         for (const chave of Object.keys(window)) {
             if (GLOBAIS_INICIAIS.has(chave)) continue;
-            fila.push([window[chave], chave]);
+            fila.push([globais[chave], chave]);
         }
 
         for (let nivel = 0; nivel < 4 && fila.length; nivel++) {
-            const proxima = [];
+            const proxima: Array<[unknown, string]> = [];
             for (const [valor, caminho] of fila) {
                 if (!valor || typeof valor !== "object" || nomes.has(valor)) continue;
                 nomes.set(valor, caminho);
@@ -294,7 +375,7 @@ export function criarPlayground({ alvo, classes, exemplos = [] }) {
     const ESPERA_COLETA = 5000;
 
     // O palco é o último a segurar o objeto: ao soltar, o garbage collector pode recolhê-lo.
-    function coletar(objeto, cartao, instancias) {
+    function coletar(objeto: object, cartao: Cartao, instancias: object[]): void {
         cartoes.delete(objeto);
         instancias.splice(instancias.indexOf(objeto), 1);
         cartao.figura.classList.add("pg-saindo");
@@ -302,7 +383,7 @@ export function criarPlayground({ alvo, classes, exemplos = [] }) {
         console.info(`Um objeto ${objeto.constructor.name} ficou sem referência e saiu do palco.`);
     }
 
-    function renderizar() {
+    function renderizar(): void {
         const nomes = nomesDasVariaveis();
         const agora = Date.now();
 
@@ -321,9 +402,9 @@ export function criarPlayground({ alvo, classes, exemplos = [] }) {
                         </figcaption>
                     `;
                     const elemento = view.criar();
-                    figura.querySelector(".pg-figure").append(elemento);
+                    figura.querySelector(".pg-figure")!.append(elemento);
                     palco.append(figura);
-                    cartao = { figura, elemento, nome: figura.querySelector(".pg-name"), orfaoDesde: null };
+                    cartao = { figura, elemento, nome: figura.querySelector<HTMLElement>(".pg-name")!, orfaoDesde: null };
                     cartoes.set(objeto, cartao);
                 }
 

@@ -17,3 +17,6 @@ Instruções para agentes que trabalham neste repositório.
 - Cada conceito segue o padrão: `README.md`, `teoria.md`, `exemplos/`, `exercicios/` e `conclusao.md`.
 - Node.js 26.13.1 em `.nvmrc`; dependências e scripts em `package.json`.
 - Comandos úteis: `npm run typecheck` e `npm run exec -- <arquivo.ts>`.
+- TypeScript: regras comuns em `tsconfig.base.json`. O `tsconfig.json` da raiz cobre `biblioteca/` (Node, sem emitir). O `curso-em-video/tsconfig.json` cobre as aulas (navegador, DOM) e emite para `curso-em-video/dist/`.
+- Imports relativos usam a extensão `.ts` (`import { X } from "./X.ts"`). O `rewriteRelativeImportExtensions` troca para `.js` na compilação.
+- `curso-em-video/`: cada aula tem `index.html` e os `.ts` na própria pasta. O HTML carrega `../dist/aula-XX/main.js`. Compile com `npm run build:cev` ou `npm run dev:cev`. Em `main.ts`, passe os arquivos `.ts` em `fontes` para o playground mostrar o código original.

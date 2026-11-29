@@ -2,14 +2,25 @@
 // dono, saldo e status. Conta fechada fica apagada; saldo negativo fica vermelho.
 // Lê os getters `tipo`, `dono`, `saldo`, `status` e o atributo público `numConta`.
 
-const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-const TIPOS = { CC: "Conta corrente", CP: "Conta poupança" };
+import type { View } from "../playground.ts";
 
-function trocarTexto(el, texto) {
-    if (el.textContent !== texto) el.textContent = texto;
+interface ContaVisivel {
+    numConta?: number;
+    tipo?: string;
+    dono?: string;
+    saldo?: number;
+    status?: boolean;
 }
 
-export const contaBancoView = {
+const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const TIPOS: Record<string, string> = { CC: "Conta corrente", CP: "Conta poupança" };
+
+function trocarTexto(el: HTMLElement, seletor: string, texto: string): void {
+    const alvo = el.querySelector(seletor)!;
+    if (alvo.textContent !== texto) alvo.textContent = texto;
+}
+
+export const contaBancoView: View<ContaVisivel> = {
     criar() {
         const el = document.createElement("div");
         el.className = "conta conta-banco";
@@ -29,11 +40,11 @@ export const contaBancoView = {
         const saldo = Number(conta.saldo) || 0;
         const anterior = el.dataset.saldo === undefined ? saldo : Number(el.dataset.saldo);
 
-        trocarTexto(el.querySelector(".conta-status"), conta.status ? "Aberta" : "Fechada");
-        trocarTexto(el.querySelector(".conta-tipo"), TIPOS[conta.tipo] ?? "Sem tipo");
-        trocarTexto(el.querySelector(".conta-numero"), conta.numConta == null ? "Nº ----" : `Nº ${conta.numConta}`);
-        trocarTexto(el.querySelector(".conta-saldo"), moeda.format(saldo));
-        trocarTexto(el.querySelector(".conta-dono"), conta.dono ?? "Sem dono");
+        trocarTexto(el, ".conta-status", conta.status ? "Aberta" : "Fechada");
+        trocarTexto(el, ".conta-tipo", TIPOS[conta.tipo ?? ""] ?? "Sem tipo");
+        trocarTexto(el, ".conta-numero", conta.numConta == null ? "Nº ----" : `Nº ${conta.numConta}`);
+        trocarTexto(el, ".conta-saldo", moeda.format(saldo));
+        trocarTexto(el, ".conta-dono", conta.dono ?? "Sem dono");
 
         el.classList.toggle("fechada", !conta.status);
         el.classList.toggle("negativo", saldo < 0);
@@ -43,6 +54,6 @@ export const contaBancoView = {
             void el.offsetWidth;
             el.classList.add(saldo > anterior ? "subiu" : "desceu");
         }
-        el.dataset.saldo = saldo;
+        el.dataset.saldo = String(saldo);
     },
 };

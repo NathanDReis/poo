@@ -30,11 +30,27 @@ Para executar um exemplo TypeScript:
 npm run exec -- biblioteca/MODULO-001-fundamentos/001-oop/exemplos/001-exemplo-basico.ts
 ```
 
-Para verificar os tipos de todos os arquivos do projeto:
+Para verificar os tipos de todos os arquivos do projeto (`biblioteca/` e `curso-em-video/`):
 
 ```bash
 npm run typecheck
 ```
+
+### TypeScript nos dois projetos
+
+As regras comuns ficam em `tsconfig.base.json`. Cada projeto estende essa base com o que precisa:
+
+- `tsconfig.json` (raiz): `biblioteca/` e `projeto-integrador/`. Roda no Node com `tsx`, sem gerar `.js`.
+- `curso-em-video/tsconfig.json`: roda no navegador, com as APIs do DOM, e gera os `.js` em `curso-em-video/dist/`.
+
+As páginas do `curso-em-video/` carregam os arquivos de `dist/`, que não são versionados. Antes de abrir as aulas, compile:
+
+```bash
+npm run build:cev   # compila uma vez
+npm run dev:cev     # recompila a cada alteração nos .ts
+```
+
+As páginas usam módulos ES, então precisam ser abertas por um servidor local (por exemplo, a extensão Live Server), e não direto pelo arquivo.
 
 ## Objetivos
 
@@ -336,6 +352,7 @@ A organização do repositório será dividida em duas partes principais: a bibl
 .
 ├── .nvmrc
 ├── package.json
+├── tsconfig.base.json
 ├── tsconfig.json
 ├── README.md
 │
@@ -363,6 +380,16 @@ A organização do repositório será dividida em duas partes principais: a bibl
 │   ├── MODULO-010-design-patterns/
 │   ├── MODULO-011-arquitetura/
 │   └── MODULO-012-testes-e-refatoracao/
+│
+├── curso-em-video/
+│   ├── tsconfig.json
+│   ├── index.html
+│   ├── aula-01/
+│   │   ├── index.html
+│   │   └── main.ts
+│   ├── ...
+│   ├── playground/
+│   └── dist/            (gerado pelo build, não versionado)
 │
 ├── projeto-integrador/
 │   └── sistema-biblioteca/
