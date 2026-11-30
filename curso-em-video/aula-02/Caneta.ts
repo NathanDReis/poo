@@ -7,13 +7,11 @@ export class Caneta {
 
     public rabiscar(): void {
         if (this.tampada) {
-            console.error("ERRO! Não posso rabiscar com a caneta tampada.");
-            return;
+            throw new Error("ERRO! Não posso rabiscar com a caneta tampada.");
         }
 
         if (this.carga <= 0) {
-            console.error("ERRO! A carga acabou.");
-            return;
+            throw new Error("ERRO! A carga acabou.");
         }
 
         this.carga = Math.max(0, this.carga - this.ponta * 10);
@@ -22,13 +20,16 @@ export class Caneta {
 
     public tampar(): void {
         this.tampada = true;
+        console.log("Tampada.");
     }
-
+    
     public destampar(): void {
         this.tampada = false;
+        console.log("Destampada.");
     }
-
+    
     public recarregar(): void {
         this.carga = 100;
+        console.log("Recarregada.");
     }
 }
