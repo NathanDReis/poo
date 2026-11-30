@@ -14,8 +14,5 @@ criarPlayground({
         "conta.sacar(100)",
         "conta.depositar(-5)",
         "conta.#saldo",
-        "const outra = conta",
-        "conta = null",
-        "outra = null",
     ],
 });
