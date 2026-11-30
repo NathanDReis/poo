@@ -8,7 +8,14 @@ import { padraoView } from "./views/padrao.ts";
 // Representação visual de um objeto no palco.
 export interface View<T = any> {
     criar(): HTMLElement;
-    atualizar(el: HTMLElement, objeto: T): void;
+    atualizar(el: HTMLElement, objeto: T, contexto: ContextoView): void;
+}
+
+// O que a view sabe além do objeto: o nome da variável que aponta para ele
+// e uma forma de rodar comandos no console (ex.: botões que chamam métodos).
+export interface ContextoView {
+    nome: string | undefined;
+    executar(codigo: string): void;
 }
 
 type Construtor = new (...args: any[]) => object;
@@ -387,6 +394,14 @@ export function criarPlayground({ alvo, classes, fontes = [], exemplos = [] }: O
         const nomes = nomesDasVariaveis();
         const agora = Date.now();
 
+        // Objetos criados fora do console (ex.: no main.ts) também entram no palco,
+        // desde que alguma variável global aponte para eles.
+        for (const objeto of nomes.keys()) {
+            for (const { classe, instancias } of registros) {
+                if (objeto instanceof classe && !instancias.includes(objeto)) instancias.push(objeto);
+            }
+        }
+
         for (const { classe, view, instancias } of registros) {
             for (const objeto of [...instancias]) {
                 let cartao = cartoes.get(objeto);
@@ -425,7 +440,7 @@ export function criarPlayground({ alvo, classes, fontes = [], exemplos = [] }: O
                 if (cartao.nome.textContent !== rotulo) cartao.nome.textContent = rotulo;
 
                 try {
-                    view.atualizar(cartao.elemento, objeto);
+                    view.atualizar(cartao.elemento, objeto, { nome, executar });
                 } catch (erro) {
                     console.warn(erro);
                 }

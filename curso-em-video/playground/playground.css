@@ -745,3 +745,307 @@
     font-size: 0.8rem;
     font-weight: 700;
 }
+
+/* View: lutador (carta do Ultra Emoji Combat) */
+.lutador {
+    --cor-categoria: var(--lavender);
+    --ink-categoria: var(--ink-lavender);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 16px;
+    background:
+        linear-gradient(160deg, color-mix(in srgb, var(--cor-categoria) 70%, var(--surface)), var(--surface) 55%);
+    border: 2px solid var(--cor-categoria);
+    transition: border-color 0.3s ease;
+}
+
+.lutador[data-categoria="leve"] { --cor-categoria: var(--sky); --ink-categoria: var(--ink-sky); }
+.lutador[data-categoria="medio"] { --cor-categoria: var(--mint); --ink-categoria: var(--ink-mint); }
+.lutador[data-categoria="pesado"] { --cor-categoria: var(--peach); --ink-categoria: var(--ink-peach); }
+.lutador[data-categoria="invalido"] {
+    --cor-categoria: color-mix(in srgb, var(--ink-error) 30%, var(--surface));
+    --ink-categoria: var(--ink-error);
+}
+
+.lutador-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lutador-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--cor-categoria);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.lutador-identidade {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.lutador-nome {
+    overflow: hidden;
+    font-size: 1.1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lutador-info {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.lutador-bandeira {
+    margin-left: auto;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.lutador-categoria {
+    align-self: flex-start;
+    padding: 2px 12px;
+    border-radius: 99px;
+    background: var(--cor-categoria);
+    color: var(--ink-categoria);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Régua de peso */
+.lutador-regua {
+    position: relative;
+    margin-top: 4px;
+}
+
+.lutador-faixas {
+    display: grid;
+    gap: 3px;
+}
+
+.lutador-faixas span {
+    padding-top: 12px;
+    border-top: 6px solid var(--line);
+    color: var(--muted);
+    font-size: 0.72rem;
+    text-align: center;
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.lutador-faixas span.atual {
+    border-color: var(--ink-categoria);
+    color: var(--ink-categoria);
+    font-weight: 700;
+}
+
+.lutador-marcador {
+    position: absolute;
+    top: -4px;
+    width: 14px;
+    height: 14px;
+    border: 3px solid var(--surface);
+    border-radius: 50%;
+    background: var(--text);
+    transform: translateX(-50%);
+    transition: left 0.4s ease;
+}
+
+.lutador-peso {
+    margin-top: -6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: right;
+}
+
+/* Cartel */
+.lutador-cartel {
+    display: flex;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--line);
+}
+
+.lutador-cartel span {
+    transition: width 0.4s ease;
+}
+
+.lutador-cartel .v { background: var(--ink-mint); }
+.lutador-cartel .d { background: var(--ink-error); }
+.lutador-cartel .e { background: var(--butter); }
+
+.lutador-numeros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0;
+    text-align: center;
+}
+
+.lutador-numeros dt {
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.lutador-numeros dd {
+    margin: 0;
+    font-weight: 700;
+}
+
+.lutador-numeros div:nth-child(1) dd { color: var(--ink-mint); }
+.lutador-numeros div:nth-child(2) dd { color: var(--ink-error); }
+
+/* Botões */
+.lutador-acoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.lutador-acoes button {
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lutador-acoes button:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--cor-categoria);
+}
+
+.lutador-acoes button:focus-visible {
+    outline: 2px solid var(--ink-categoria);
+    outline-offset: 2px;
+}
+
+.lutador-acoes button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Animações quando o cartel muda */
+.lutador.venceu { animation: lutador-venceu 0.6s ease; }
+.lutador.perdeu { animation: lutador-perdeu 0.5s ease; }
+.lutador.empatou { animation: lutador-empatou 0.5s ease; }
+
+@keyframes lutador-venceu {
+    30% { transform: translateY(-6px) scale(1.02); box-shadow: 0 0 0 4px var(--mint); }
+}
+
+@keyframes lutador-perdeu {
+    20%, 60% { transform: translateX(-5px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink-error) 30%, transparent); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+@keyframes lutador-empatou {
+    40% { box-shadow: 0 0 0 4px var(--butter); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lutador,
+    .lutador * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Modal de apresentação, por cima da carta */
+.lutador {
+    position: relative;
+}
+
+.lutador-modal {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 16px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--text) 96%, transparent);
+    backdrop-filter: blur(4px);
+    color: var(--surface);
+    animation: lutador-modal-entrar 0.25s ease;
+    cursor: pointer;
+}
+
+.lutador-modal[hidden] {
+    display: none;
+}
+
+.lutador-fala {
+    cursor: auto;
+}
+
+.lutador-fala p {
+    margin: 0 0 6px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.lutador-fala .lutador-chamada {
+    margin-bottom: 10px;
+    color: var(--cor-categoria);
+    font-size: 1.05rem;
+    font-weight: 700;
+    animation: lutador-chamada 0.6s ease;
+}
+
+.lutador-fala hr {
+    margin: 6px 0;
+    border: 0;
+    border-top: 1px dashed color-mix(in srgb, var(--surface) 40%, transparent);
+}
+
+.lutador-fechar {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--surface) 15%, transparent);
+    color: var(--surface);
+    font: inherit;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lutador-fechar:hover {
+    background: color-mix(in srgb, var(--surface) 30%, transparent);
+}
+
+.lutador-fechar:focus-visible {
+    outline: 2px solid var(--cor-categoria);
+    outline-offset: 2px;
+}
+
+@keyframes lutador-modal-entrar {
+    from { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes lutador-chamada {
+    from { opacity: 0; transform: translateY(6px) scale(0.95); }
+}
