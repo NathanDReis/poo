@@ -667,6 +667,42 @@
     font-size: 0.8rem;
 }
 
+/* Menu na tela da TV (abrirMenu / fecharMenu) */
+.tv-menu {
+    position: absolute;
+    inset: 10px auto 10px 10px;
+    display: grid;
+    grid-template-columns: auto auto;
+    align-content: center;
+    gap: 0 10px;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--text) 82%, transparent);
+    color: var(--surface);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+.tv-menu dt {
+    color: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+.tv-menu dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.tv.ligada.menu-aberto .tv-menu {
+    opacity: 1;
+    transform: none;
+}
+
 /* View padrão: card com os dados do objeto */
 .padrao {
     display: grid;

@@ -1,75 +1,146 @@
-import { Controlador } from "./Controlador";
+import { Controlador } from "./Controlador.ts";
 
 export class ControleRemoto implements Controlador {
     private _volume: number;
     private _ligado: boolean;
     private _tocando: boolean;
     private _mudo: boolean;
+    private _menuAberto: boolean;
+    private readonly _escalaVolume: {
+        passo: number;
+        min: number;
+        max: number;
+    }
 
     constructor() {
         this._volume = 50;
         this._ligado = false;
         this._tocando = false;
         this._mudo = false;
-    }
-
-    get volume(): number {
-        return this._volume;
-    }
-    private set volume(valor: number) {
-        this._volume += valor;
+        this._menuAberto = false;
+        this._escalaVolume = {
+            passo: 10,
+            min: 0,
+            max: 100,
+        }
     }
 
     get ligado(): boolean {
         return this._ligado;
     }
-    private set ligado(valor) {
-        this._ligado = valor;
-    } 
+    get volume(): number {
+        if (!this.ligado) return 0;
 
+        return this._volume;
+    }
     get tocando(): boolean {
+        if (!this.ligado) return false;
+
         return this._tocando;
     }
-    private set tocando(valor) {
-        this._tocando = valor;
-    }
-
     get mudo(): boolean {
+        if (!this.ligado) return true;
+
         return this._mudo;
     }
-    private set mudo(valor) {
-        this._mudo = valor;
+    get menuAberto(): boolean {
+        if (!this.ligado) return false;
+
+        return this._menuAberto;
     }
 
     ligar(): void {
+        if (this.ligado) {
+            throw new Error("A TV já está ligada.");
+        }
+
+        console.log("Ligando...");
         this._ligado = true;
     }
     desligar(): void {
-        this.ligado = false;
+        if (!this.ligado) {
+            throw new Error("A TV não está ligada.");
+        }
+        
+        console.log("Desligando...");
+        this.fecharMenu();
+        this._ligado = false;
     }
+
     abrirMenu(): void {
-        throw new Error("Method not implemented.");
+        if (!this.ligado) {
+            throw new Error("A TV não está ligada.");
+        }
+
+        this._menuAberto = true;
+        console.log("Menu aberto.");
     }
     fecharMenu(): void {
-        throw new Error("Method not implemented.");
+        if (!this.ligado) {
+            throw new Error("A TV não está ligada.");
+        }
+
+        this._menuAberto = false;
+        console.log("Menu fechado.");
     }
+
     maisVolume(): void {
-        this.volume += 5;
+        if (!this.ligado) {
+            throw new Error("A TV não está ligada.");
+        }
+        
+        this._volume = Math.min(this._escalaVolume.max, this._volume + this._escalaVolume.passo);
+
+        if (this.mudo) {
+            this.desligarMudo();
+        } 
+        console.log("Mais volume.");
     }
     menosVolume(): void {
-        this.volume -= 5;
+        if (!this.ligado) {
+            throw new Error("A TV não está ligada.");
+        }
+
+        this._volume = Math.max(this._escalaVolume.min, this._volume - this._escalaVolume.passo);
+        
+        if (this.mudo) {
+            this.desligarMudo();
+        } 
+        console.log("Menos volume.");
     }
+
     ligarMudo(): void {
-        this.mudo = true;
+        if (!this.ligado) {
+            throw new Error("A TV não está ligada.");
+        }
+        
+        this._mudo = true;
+        console.log("Ligar o mudo.");
     }
     desligarMudo(): void {
-        this.mudo = false;
+        if (!this.ligado) {
+            throw new Error("A TV não está ligada.");
+        }
+
+        this._mudo = false;
+        console.log("Desligar o mudo.");
     }
+
     play(): void {
-        this.tocando = true;
+        if (!this.ligado) {
+            throw new Error("A TV não está ligada.");
+        }
+
+        this._tocando = true;
+        console.log("Play.");
     }
     pause(): void {
-        this.tocando = false;
+        if (!this.ligado) {
+            throw new Error("A TV não está ligada.");
+        }
+
+        this._tocando = false;
+        console.log("Pause.");
     }
 
 }
