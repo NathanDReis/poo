@@ -1,4 +1,4 @@
-import { Lutador } from "./Lutador.ts";
+import { Lutador } from "../aula-07/Lutador.ts";
 
 export class Luta {
     private desafiado: Lutador;
