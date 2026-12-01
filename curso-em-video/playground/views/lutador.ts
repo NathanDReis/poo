@@ -31,7 +31,7 @@ const PESO_MAXIMO = FAIXAS[FAIXAS.length - 1].ate;
 
 const EMOJIS = ["😎", "🤖", "👻", "🐲", "👽", "🤠", "🦊", "🐯", "🦁", "🐸", "🦈", "🥷"];
 
-const BANDEIRAS: Record<string, string> = {
+export const BANDEIRAS: Record<string, string> = {
     "alemanha": "🇩🇪",
     "argentina": "🇦🇷",
     "austrália": "🇦🇺",
@@ -68,7 +68,7 @@ const EMOJIS_FIXOS: Record<string, string> = {
 };
 
 // O mesmo nome sempre ganha o mesmo emoji (hash FNV-1a do nome).
-function emojiDe(nome: string): string {
+export function emojiDe(nome: string): string {
     if (EMOJIS_FIXOS[nome]) return EMOJIS_FIXOS[nome];
 
     let hash = 2166136261;
@@ -80,7 +80,7 @@ function emojiDe(nome: string): string {
 }
 
 // "Médio" vira "medio", para usar como valor de atributo no CSS.
-function chave(texto: string): string {
+export function chave(texto: string): string {
     return texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
