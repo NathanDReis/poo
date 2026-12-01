@@ -1,11 +1,11 @@
-// Confere a letra escrita no campo "Resposta" de cada questão com o gabarito
-// (atributo data-gabarito). Acerto fica verde e erro fica vermelho.
-
 import { Livro } from "./Livro.ts";
 import { Pessoa } from "./Pessoa.ts";
 import { criarPlayground } from "../playground/playground.ts";
 import { pessoaView } from "../playground/views/pessoa.ts";
 import { livroView } from "../playground/views/livro.ts";
+
+// Confere a letra escrita no campo "Resposta" de cada questão com o gabarito
+// (atributo data-gabarito). Acerto fica verde e erro fica vermelho.
 
 // As questões do vídeo já vêm com a correta marcada no HTML, então ficam de fora.
 const questoes = document.querySelectorAll<HTMLLIElement>(".questoes > li[data-gabarito]");
@@ -22,7 +22,8 @@ for (const questao of questoes) {
     }
 }
 
-// Parte prática da aula.
+// A aula trouxe exercícios práticos também para praticar.
+// O exemplo usado foi de pessoas lendo livros.
 const pessoas: Pessoa[] = [];
 const livros: Livro[] = [];
 

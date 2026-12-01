@@ -11,6 +11,18 @@ export class Pessoa {
         this.sexo = sexo;
     }
 
+    public get getNome(): string {
+        return this.nome;
+    }
+
+    public get getIdade(): number {
+        return this.idade;
+    }
+
+    public get getSexo(): sexos {
+        return this.sexo;
+    }
+
     public fazerAniversario(): void {
         this.idade += 1;
     }
