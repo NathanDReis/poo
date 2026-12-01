@@ -1422,16 +1422,30 @@
     }
 }
 
-/* View: pessoa (aula 09) */
+/* View: pessoa (aulas 09 e 10). Aluno, Professor e Funcionario usam o mesmo crachá. */
 .pessoa {
+    --cor-pessoa: var(--lavender);
+    --ink-pessoa: var(--ink-lavender);
+
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 10px 12px;
     padding: 16px;
-    border: 2px solid var(--lavender);
+    border: 2px solid var(--cor-pessoa);
     border-radius: 16px;
-    background: linear-gradient(160deg, color-mix(in srgb, var(--lavender) 60%, var(--surface)), var(--surface) 60%);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--cor-pessoa) 60%, var(--surface)), var(--surface) 60%);
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.pessoa[data-cor="mint"] { --cor-pessoa: var(--mint); --ink-pessoa: var(--ink-mint); }
+.pessoa[data-cor="sky"] { --cor-pessoa: var(--sky); --ink-pessoa: var(--ink-sky); }
+.pessoa[data-cor="peach"] { --cor-pessoa: var(--peach); --ink-pessoa: var(--ink-peach); }
+
+/* Matrícula cancelada ou funcionário de folga */
+.pessoa.inativa {
+    opacity: 0.65;
+    filter: grayscale(0.6);
 }
 
 .pessoa-avatar {
@@ -1441,7 +1455,7 @@
     height: 52px;
     border-radius: 50%;
     background: var(--surface);
-    box-shadow: 0 0 0 3px var(--lavender);
+    box-shadow: 0 0 0 3px var(--cor-pessoa);
     font-size: 2rem;
     line-height: 1;
 }
@@ -1487,7 +1501,7 @@
     40% { transform: translateY(-8px) scale(1.08); }
 }
 
-.pessoa-aniversario,
+.pessoa-acoes button,
 .livro-acoes button {
     padding: 4px 8px;
     border: 1px solid var(--line);
@@ -1500,22 +1514,68 @@
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.pessoa-aniversario {
+.pessoa-situacao,
+.pessoa-detalhes,
+.pessoa-acoes {
     grid-column: 1 / -1;
 }
 
-.pessoa-aniversario:hover:not(:disabled) {
-    border-color: transparent;
-    background: var(--lavender);
+.pessoa-situacao {
+    justify-self: start;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: var(--cor-pessoa);
+    color: var(--ink-pessoa);
+    font-size: 0.78rem;
+    font-weight: 700;
 }
 
-.pessoa-aniversario:focus-visible,
+.pessoa-situacao[hidden],
+.pessoa-detalhes[hidden] {
+    display: none;
+}
+
+.pessoa-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pessoa-detalhes span {
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 0.82rem;
+}
+
+.pessoa-detalhes span.mudou {
+    animation: pessoa-mudou 1s ease;
+}
+
+@keyframes pessoa-mudou {
+    0% { background: var(--cor-pessoa); transform: scale(1.08); }
+    100% { background: var(--surface); transform: scale(1); }
+}
+
+.pessoa-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pessoa-acoes button:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--cor-pessoa);
+}
+
+.pessoa-acoes button:focus-visible,
 .livro-acoes button:focus-visible {
     outline: 2px solid var(--ink-lavender);
     outline-offset: 2px;
 }
 
-.pessoa-aniversario:disabled,
+.pessoa-acoes button:disabled,
 .livro-acoes button:disabled {
     opacity: 0.5;
     cursor: not-allowed;

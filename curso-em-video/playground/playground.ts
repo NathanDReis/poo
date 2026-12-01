@@ -396,10 +396,16 @@ export function criarPlayground({ alvo, classes, fontes = [], exemplos = [] }: O
 
         // Objetos criados fora do console (ex.: no main.ts) também entram no palco,
         // desde que alguma variável global aponte para eles.
+        // Com herança, um Aluno também é instanceof Pessoa. O objeto entra só no registro
+        // da classe mais específica, para ganhar um único card com a view certa.
         for (const objeto of nomes.keys()) {
-            for (const { classe, instancias } of registros) {
-                if (objeto instanceof classe && !instancias.includes(objeto)) instancias.push(objeto);
-            }
+            if (registros.some(({ instancias }) => instancias.includes(objeto))) continue;
+
+            const candidatos = registros.filter(({ classe }) => objeto instanceof classe);
+            const registro = candidatos.find(
+                (r) => !candidatos.some((outro) => outro !== r && outro.classe.prototype instanceof r.classe),
+            );
+            registro?.instancias.push(objeto);
         }
 
         for (const { classe, view, instancias } of registros) {
