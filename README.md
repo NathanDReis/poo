@@ -52,6 +52,8 @@ npm run dev:cev     # recompila a cada alteração nos .ts
 
 As páginas usam módulos ES, então precisam ser abertas por um servidor local (por exemplo, a extensão Live Server), e não direto pelo arquivo.
 
+Os links de todos os vídeos da [playlist do curso de POO do Curso em Vídeo](https://www.youtube.com/playlist?list=PLHz_AreHm4dkqe2aR0tQK74m8SFe-aGsY) estão em [curso-em-video/README.md](curso-em-video/README.md).
+
 ## Objetivos
 
 - Compreender profundamente os fundamentos da POO.
