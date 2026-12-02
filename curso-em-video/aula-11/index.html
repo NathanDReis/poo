@@ -51,7 +51,8 @@
                         <span class="bold">Herança para Diferença</span>: a subclasse herda e acrescenta
                         atributos ou métodos, ficando mais específica. O <code>Aluno</code> acrescenta
                         matrícula, curso e <code>pagarMensalidade()</code>. O <code>Bolsista</code>
-                        acrescenta a bolsa e <code>renovarBolsa()</code>.
+                        acrescenta o percentual da bolsa (de 1 a 100), se ela está ativa,
+                        <code>renovarBolsa()</code> e <code>cancelarBolsa()</code>.
                     </li>
                 </ul>
             </li>
@@ -82,8 +83,11 @@
                 <span class="bold">Exemplo Prático</span>: Um sistema escolar com <code>Pessoa</code>
                 (abstrata), <code>Visitante</code>, <code>Aluno</code> e <code>Bolsista</code>. O
                 <code>Bolsista</code> sobrescreve o <code>pagarMensalidade()</code> do
-                <code>Aluno</code>: a mesma chamada dá resultados diferentes conforme o objeto, o que
-                prepara o terreno para o próximo pilar, o <span class="bold">polimorfismo</span>.
+                <code>Aluno</code>: com a bolsa ativa, o pagamento é facilitado e mostra o percentual; com
+                a bolsa inativa (o estado inicial, até chamar <code>renovarBolsa()</code>), ele avisa
+                que é preciso renovar ou pagar a mensalidade completa. A mesma chamada dá resultados
+                diferentes conforme o objeto, o que prepara o terreno para o próximo pilar, o
+                <span class="bold">polimorfismo</span>.
             </li>
         </ul>
 
@@ -93,9 +97,9 @@
             <li>
                 <span class="bold"><code>abstract</code></span>: Existe para classes e métodos
                 (<code>abstract class Pessoa</code>). O TypeScript recusa
-                <code>new Pessoa(...)</code> na compilação, mas a palavra some no JavaScript gerado.
-                Por isso o construtor da <code>Pessoa</code> também confere a regra em tempo de
-                execução, o que vale para o console do playground.
+                <code>new Pessoa(...)</code> na compilação, mas a palavra some no JavaScript gerado:
+                em tempo de execução (no console do playground, por exemplo), nada impede a
+                criação.
             </li>
             <li>
                 <span class="bold"><code>override</code></span>: Marca o método que sobrescreve outro
@@ -104,18 +108,18 @@
             </li>
             <li>
                 <span class="bold">Sem <code>final</code></span>: O TypeScript não tem
-                <code>final</code> nem para classes nem para métodos. Aqui as duas regras são
-                garantidas no construtor: o <code>Bolsista</code> recusa objetos de classes filhas, e
-                a <code>Pessoa</code> recusa objetos cujo <code>fazerAniversario</code> tenha sido
-                sobrescrito. Só que o erro aparece ao criar o objeto, não na compilação.
+                <code>final</code> nem para classes nem para métodos. Aqui o <code>Bolsista</code> ser
+                final e o <code>fazerAniversario()</code> ser final são regras do modelo, combinadas
+                por convenção: o compilador não as verifica.
             </li>
         </ul>
 
         <p class="note">
             No playground, compare <code>a1.pagarMensalidade()</code> com
-            <code>b1.pagarMensalidade()</code>: o mesmo método, com mensagens diferentes. Depois tente
-            <code>new Pessoa("Pedro", 22, "M")</code> e criar uma classe <code>Tecnico</code> que
-            estende o <code>Bolsista</code>: as duas tentativas falham.
+            <code>b1.pagarMensalidade()</code>: o mesmo método, com mensagens diferentes. Depois chame
+            <code>b1.renovarBolsa()</code> e pague de novo: a mensagem muda com o estado da bolsa.
+            Tente também <code>b1.bolsaPercentual = 150</code>: o setter recusa valores fora de 1 a
+            100.
         </p>
 
         <section id="playground"></section>

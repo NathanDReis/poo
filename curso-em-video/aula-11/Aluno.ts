@@ -36,6 +36,6 @@ export class Aluno extends Pessoa {
     }
 
     public pagarMensalidade(): void {
-
+        console.log("Pagando mensalidade do aluno.");
     }
 }
