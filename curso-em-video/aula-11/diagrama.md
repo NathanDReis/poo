@@ -52,6 +52,7 @@ classDiagram
         +constructor(nome: string, idade: number, sexo: sexos, matricula: number, curso: string, percentual: number)
         +get bolsaPercentual() number
         +set bolsaPercentual(valor: number)
+        +get bolsaAtiva() boolean
         +renovarBolsa() void
         +cancelarBolsa() void
         +pagarMensalidade() void

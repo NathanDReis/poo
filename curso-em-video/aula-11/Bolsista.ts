@@ -23,6 +23,10 @@ export class Bolsista extends Aluno {
         this.#bolsaPercentual = valor;
     }
 
+    public get bolsaAtiva(): boolean {
+        return this.#bolsaAtiva;
+    }
+
     public renovarBolsa(): void {
         this.#bolsaAtiva = true;
     }
