@@ -1,5 +1,5 @@
 import { Aluno } from "./Aluno.ts";
-import { sexos } from "./Pessoa.ts";
+import { type sexos } from "./Pessoa.ts";
 
 export class Bolsista extends Aluno {
     #bolsaPercentual: number = 0;
