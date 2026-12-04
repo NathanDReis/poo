@@ -42,11 +42,11 @@ criarPlayground({
         { classe: Canguru, view: canguruView },
         { classe: Cachorro, view: cachorroView },
         { classe: Tartaruga, view: tartarugaView },
+        { classe: Galinha, view: galinhaView },
         { classe: Mamifero, view: mamiferoView },
         { classe: Reptil, view: reptilView },
         { classe: Peixe, view: peixeView },
         { classe: Ave, view: aveView },
-        { classe: Galinha, view: galinhaView },
     ],
     fontes: [
         "./Animal.ts",
