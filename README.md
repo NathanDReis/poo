@@ -54,6 +54,8 @@ As páginas usam módulos ES, então precisam ser abertas por um servidor local 
 
 Os links de todos os vídeos da [playlist do curso de POO do Curso em Vídeo](https://www.youtube.com/playlist?list=PLHz_AreHm4dkqe2aR0tQK74m8SFe-aGsY) estão em [curso-em-video/README.md](curso-em-video/README.md).
 
+Os conceitos avançados de JavaScript e Node.js (assincronia, streams, processos, workers e metaprogramação) ficam em um plano separado: [javascript-avancado/README.md](javascript-avancado/README.md).
+
 ## Objetivos
 
 - Compreender profundamente os fundamentos da POO.
@@ -146,22 +148,26 @@ Estudo do compartilhamento e especialização de características entre classes.
 - 009 - Herança e cadeia de protótipos
 - 010 - Limitações da herança
 - 011 - Composição em vez de herança
+- 012 - Exceções personalizadas (herança de `Error`)
 
 ## Módulo 005 - Polimorfismo
 
 Estudo da capacidade de diferentes objetos responderem de maneiras distintas a uma mesma operação.
 
 - 001 - Conceito de polimorfismo
-- 002 - Polimorfismo por sobrescrita
-- 003 - Polimorfismo por subtipagem
-- 004 - Polimorfismo utilizando interfaces
-- 005 - Polimorfismo utilizando classes abstratas
-- 006 - Polimorfismo e contratos
-- 007 - Sobrecarga de métodos (overload)
-- 008 - Sobrecarga de construtores e suas limitações no TypeScript
-- 009 - Duck typing
-- 010 - Polimorfismo e tipagem estrutural
-- 011 - Aplicações práticas do polimorfismo
+- 002 - Classificação dos tipos de polimorfismo (universal e ad hoc)
+- 003 - Polimorfismo por sobrescrita
+- 004 - Polimorfismo por subtipagem (inclusão)
+- 005 - Polimorfismo utilizando interfaces
+- 006 - Polimorfismo utilizando classes abstratas
+- 007 - Polimorfismo e contratos
+- 008 - Sobrecarga de métodos (overload)
+- 009 - Sobrecarga de construtores e suas limitações no TypeScript
+- 010 - Polimorfismo paramétrico (generics)
+- 011 - Polimorfismo por coerção
+- 012 - Duck typing
+- 013 - Polimorfismo e tipagem estrutural
+- 014 - Aplicações práticas do polimorfismo
 
 ## Módulo 006 - Relacionamentos entre Objetos
 
@@ -197,6 +203,7 @@ Estudo de recursos da linguagem e técnicas que ampliam as possibilidades de imp
 - 013 - Métodos e propriedades opcionais
 - 014 - Type Guards e Narrowing em hierarquias de objetos
 - 015 - Tipagem estrutural e compatibilidade de tipos
+- 016 - Igualdade de objetos: comparação por referência e por valor
 
 ## Módulo 008 - Princípios de Desenvolvimento
 
