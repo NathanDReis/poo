@@ -24,12 +24,12 @@ O projeto está em andamento. O plano completo está descrito abaixo, mas nem tu
 
 - **TypeScript:** linguagem principal para implementação dos conceitos.
 - **JavaScript:** utilizado para comparações e compreensão do modelo de objetos baseado em protótipos.
-- **Node.js:** ambiente de execução, versão 26.13.1.
+- **Node.js:** ambiente de execução. Versão recomendada 26.13.1 (em `.nvmrc`), mínima 18.
 - **Git:** controle de versão do projeto.
 
 ## Configuração do ambiente
 
-A versão do Node.js está registrada em `.nvmrc`. No diretório do projeto:
+A versão recomendada do Node.js está registrada em `.nvmrc`. O projeto também funciona a partir do Node.js 18 (testado no 18.20.8), mas as versões 18 e 20 já estão fora de suporte. No diretório do projeto:
 
 ```bash
 nvm use
