@@ -2,6 +2,8 @@
 
 Anotações das aulas do curso de Programação Orientada a Objetos do Curso em Vídeo, com o professor Gustavo Guanabara. O curso original usa Java. Aqui as aulas são refeitas em TypeScript, rodando no navegador.
 
+> **Aviso:** este é um material de estudo pessoal, sem vínculo com o Curso em Vídeo nem com o professor Gustavo Guanabara. Os vídeos e o curso original pertencem a eles. Aqui estão apenas resumos próprios e o código refeito em TypeScript. Para aprender de verdade, assista às aulas no [canal do Curso em Vídeo](https://www.youtube.com/playlist?list=PLHz_AreHm4dkqe2aR0tQK74m8SFe-aGsY).
+
 **Playlist:** [Curso de POO Java (Programação Orientada a Objetos)](https://www.youtube.com/playlist?list=PLHz_AreHm4dkqe2aR0tQK74m8SFe-aGsY)
 
 Cada aula tem duas partes: a teoria (`a`) e a prática em Java (`b`).
