@@ -9,7 +9,7 @@ export class Video implements AcoesVideo {
 
     constructor(titulo: string) {
         this._titulo = titulo;
-        this._avaliacao = 0;
+        this._avaliacao = 1;
         this._views = 0;
         this._curtidas = 0;
         this._reproduzindo = false;

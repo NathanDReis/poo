@@ -45,6 +45,15 @@ const AVATARES: Record<string, string> = { F: "👩", M: "👨" };
 
 export const nomeDe = (pessoa: PessoaVisivel | undefined): string => String(pessoa?.getNome ?? pessoa?.nome ?? "?");
 
+// Confere se o objeto tem o método de uma chamada como "fazerAniversario()".
+// Comandos que não chamam método, como "login = true", sempre valem.
+export function temMetodo(objeto: object, chamada: string): boolean {
+    const parentese = chamada.indexOf("(");
+    if (parentese < 0) return true;
+    const metodo = chamada.slice(0, parentese);
+    return typeof (objeto as Record<string, unknown>)[metodo] === "function";
+}
+
 function trocarTexto(el: Element, seletor: string, texto: string): void {
     const alvo = el.querySelector(seletor)!;
     if (alvo.textContent !== texto) alvo.textContent = texto;
@@ -136,7 +145,9 @@ export function criarPessoaView<T extends PessoaVisivel>(extensao: ExtensaoPesso
             });
 
             // Sem variável apontando para o objeto, não há como chamar o método pelo console.
+            // Botão de um método que a classe não tem fica escondido.
             el.querySelectorAll<HTMLButtonElement>(".pessoa-acoes button").forEach((botao, i) => {
+                botao.hidden = !temMetodo(pessoa, acoes[i].chamada);
                 botao.disabled = !contexto.nome || Boolean(acoes[i].desabilitada?.(pessoa));
             });
         },

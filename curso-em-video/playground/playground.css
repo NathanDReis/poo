@@ -1904,3 +1904,174 @@
     cursor: not-allowed;
     opacity: 0.5;
 }
+
+/* View: video (projeto das aulas 14 e 15). Um player com a tela, os números e os botões. */
+.video {
+    --cor-video: var(--peach);
+    --ink-video: var(--ink-peach);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border: 2px solid var(--cor-video);
+    border-radius: 16px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--cor-video) 55%, var(--surface)), var(--surface) 55%);
+}
+
+.video[data-cor="mint"] { --cor-video: var(--mint); --ink-video: var(--ink-mint); }
+.video[data-cor="lavender"] { --cor-video: var(--lavender); --ink-video: var(--ink-lavender); }
+.video[data-cor="sky"] { --cor-video: var(--sky); --ink-video: var(--ink-sky); }
+
+.video-tela {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 6px;
+    aspect-ratio: 16 / 9;
+    padding: 12px 12px 20px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--ink-video) 85%, black);
+    color: var(--surface);
+    text-align: center;
+}
+
+.video-icone {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--surface) 20%, transparent);
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+}
+
+.video-tela-titulo {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.video-barra {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    left: 12px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--surface) 25%, transparent);
+}
+
+.video-barra span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--cor-video);
+}
+
+/* Tocando: a barra anda em loop e o ícone pulsa. */
+.video.reproduzindo .video-barra span {
+    animation: video-progresso 6s linear infinite;
+}
+
+.video.reproduzindo .video-icone {
+    animation: video-pulso 1.2s ease-in-out infinite;
+}
+
+@keyframes video-progresso {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes video-pulso {
+    50% { transform: scale(1.12); }
+}
+
+.video-dados {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.video-status {
+    padding: 2px 12px;
+    border-radius: 99px;
+    background: var(--cor-video);
+    color: var(--ink-video);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.video-numeros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.video-numeros span {
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 0.82rem;
+}
+
+.video-numeros span.mudou {
+    animation: video-mudou 0.8s ease;
+}
+
+@keyframes video-mudou {
+    0% { background: var(--cor-video); transform: scale(1.12); }
+    100% { background: var(--surface); transform: scale(1); }
+}
+
+.video-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.video-acoes button {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.video-acoes button:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--cor-video);
+}
+
+.video-acoes button:focus-visible {
+    outline: 2px solid var(--ink-video);
+    outline-offset: 2px;
+}
+
+.video-acoes button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video,
+    .video * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
