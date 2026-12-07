@@ -64,6 +64,8 @@ npm run dev:cev     # recompila a cada alteração nos .ts
 
 As páginas usam módulos ES, então precisam ser abertas por um servidor local (por exemplo, a extensão Live Server), e não direto pelo arquivo.
 
+As aulas também ficam publicadas no GitHub Pages, em [https://nathandreis.github.io/poo/](https://nathandreis.github.io/poo/), para estudar só pelo navegador. O deploy é automático a cada push na `main`, pelo workflow `.github/workflows/pages.yml`.
+
 Os links de todos os vídeos da [playlist do curso de POO do Curso em Vídeo](https://www.youtube.com/playlist?list=PLHz_AreHm4dkqe2aR0tQK74m8SFe-aGsY) estão em [curso-em-video/README.md](curso-em-video/README.md).
 
 Os conceitos avançados de JavaScript e Node.js (assincronia, streams, processos, workers e metaprogramação) ficam em um plano separado: [javascript-avancado/README.md](javascript-avancado/README.md).
