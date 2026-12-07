@@ -65,3 +65,34 @@ Diferenças que mais confundem:
 ## Como abrir as aulas
 
 As páginas carregam os arquivos compilados de `dist/`. Na raiz do projeto, rode `npm run build:cev` (ou `npm run dev:cev`) e abra `curso-em-video/index.html` por um servidor local.
+
+## Como estudar
+
+As aulas também ficarão acessíveis pelo navegador no GitHub Pages, em <https://nathandreis.github.io/poo/>. Para rodar na sua máquina, siga a seção "Como abrir as aulas".
+
+Roteiro sugerido para cada aula:
+
+1. Assista à teoria e à prática no canal (links na tabela acima).
+2. Abra a página da aula e leia o resumo.
+3. Leia o diagrama de classes em `aula-XX/diagrama.md` (Mermaid, renderiza direto no GitHub). As aulas 02 a 15 têm um.
+4. Tente escrever a classe sozinho, só a partir do diagrama, antes de ver o código.
+5. Compare com os arquivos `.ts` da pasta da aula.
+6. Experimente no playground, na parte "Prática" da página.
+7. Nas aulas 09, 14 e 15, resolva as questões antes de conferir o gabarito ou as respostas.
+
+### Como funciona o playground
+
+- **Exemplos clicáveis:** os botões abaixo do console rodam comandos prontos, como `uec01.lutar()` na aula 08.
+- **Console:** executa qualquer comando JavaScript. Enter roda o comando e as setas para cima e para baixo navegam no histórico. O console do DevTools também funciona.
+- **Variáveis em `window`:** as classes da aula e os objetos criados no `main.ts` (como `lutadores` e `uec01` na aula 08) ficam expostos em `window`, por isso dá para usá-los no console.
+- **Palco:** cada objeto criado ganha um card que se atualiza quando os atributos mudam.
+- **Código da classe:** painel com os `.ts` originais (listados em `fontes` no `main.ts`), com tipos e modificadores.
+
+O console roda o JavaScript compilado: tipos, `private` e `protected` só são checados no editor e no `npm run typecheck`.
+
+### Exercícios extras por bloco
+
+- **Aulas 01 a 05 (classes, visibilidade, métodos especiais):** crie uma classe `Lampada` com construtor, getters, setters e um método `alternar()`.
+- **Aulas 06 a 09 (encapsulamento e relacionamentos):** depois da aula 08, crie outra agregação, como um `Time` com uma lista de `Jogador`.
+- **Aulas 10 a 13 (herança e polimorfismo):** acrescente um animal novo à hierarquia da aula 12, implementando `locomover()`, `alimentar()` e `emitirSom()`.
+- **Aulas 14 e 15 (projeto final):** dê a `avaliar()` da `Visualizacao` uma nova sobrecarga, por exemplo com uma nota de 1 a 5 estrelas.
