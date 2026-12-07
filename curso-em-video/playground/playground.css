@@ -1796,3 +1796,111 @@
     0% { opacity: 0; transform: translateY(-4px) scale(0.96); }
     100% { opacity: 1; transform: none; }
 }
+
+/* View: cachorro da aula 13. Um formulário para cada assinatura de reagir(). */
+.pg-card:has(.reagir-comandos) {
+    grid-column: 1 / -1;
+}
+
+.reagir-comandos {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
+}
+
+.reagir-par {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.reagir-linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    font-size: 0.85rem;
+}
+
+.reagir-assinatura,
+.reagir-chamada {
+    flex-basis: 100%;
+    font-size: 0.78rem;
+}
+
+.reagir-assinatura {
+    color: var(--ink-pessoa);
+    font-weight: 700;
+}
+
+.reagir-chamada {
+    color: var(--muted);
+}
+
+.reagir-campos {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.reagir-campos input[type="text"],
+.reagir-campos input[type="number"] {
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.reagir-campos input[type="text"] {
+    flex: 1;
+    min-width: 8rem;
+}
+
+.reagir-campos input[type="number"] {
+    width: 4rem;
+}
+
+.reagir-campos input:focus-visible,
+.reagir-linha button:focus-visible {
+    outline: 2px solid var(--ink-pessoa);
+    outline-offset: 2px;
+}
+
+.reagir-campos label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.reagir-linha button {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.reagir-linha button:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--cor-pessoa);
+}
+
+.reagir-linha button:disabled,
+.reagir-campos input:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}

@@ -85,8 +85,8 @@
             <li>
                 <span class="bold">Escolha em tempo de execução</span>: No Java, o compilador escolhe
                 qual versão chamar. No TypeScript, os tipos somem na compilação, então o corpo usa
-                <code>typeof</code> para descobrir qual assinatura foi usada e repassa para um
-                método privado.
+                <code>typeof</code> para descobrir qual assinatura foi usada. Dentro de cada
+                <code>if</code>, o TypeScript já sabe o tipo do valor.
             </li>
             <li>
                 <span class="bold">Assinaturas que colidem</span>: No Java, <code>reagir(int hora,
@@ -105,8 +105,10 @@
 
         <p class="note">
             No playground, aperte "Emitir som" em cada ficha para rever a sobreposição. Depois use os
-            botões de <code>reagir</code> do cachorro: o nome do método é sempre o mesmo, e a reação
-            muda conforme o tipo e a quantidade de argumentos. O playground roda JavaScript, então
+            formulários da ficha do cachorro: há um para cada assinatura de <code>reagir</code>.
+            Mude a frase, o horário, o dono ou a idade e o peso, e veja a chamada montada embaixo
+            antes de enviar. O nome do método é sempre o mesmo, e a reação muda conforme o tipo e a
+            quantidade de argumentos. O playground roda JavaScript, então
             ali uma chamada errada como <code>c1.reagir(12)</code> não é barrada: o erro só aparece
             no editor ou no <code>npm run typecheck</code>.
         </p>

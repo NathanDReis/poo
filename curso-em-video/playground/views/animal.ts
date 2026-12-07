@@ -66,6 +66,19 @@ function capturarFala(contexto: ContextoView, codigo: string): string {
     return falas.join(" · ");
 }
 
+// Roda `nome.chamada` no console e mostra no balão da ficha o que o método escreveu.
+// Exportada para views que montam os próprios controles, como o cachorro da aula 13.
+export function falar(el: HTMLElement, contexto: ContextoView, chamada: string): void {
+    if (!contexto.nome) return;
+    const texto = capturarFala(contexto, `${contexto.nome}.${chamada}`);
+    if (!texto) return;
+    const fala = el.querySelector<HTMLElement>(".animal-fala")!;
+    fala.hidden = false;
+    fala.textContent = texto;
+    animar(fala, "mudou");
+    animar(el.querySelector<HTMLElement>(".pessoa-avatar")!, "agindo");
+}
+
 export function criarAnimalView<T extends AnimalVisivel>(extensao: ExtensaoAnimal<T>): View<T> {
     const acoes = [...ACOES_ANIMAL, ...(extensao.acoes ?? [])];
     const contextos = new WeakMap<HTMLElement, ContextoView>();
@@ -86,7 +99,6 @@ export function criarAnimalView<T extends AnimalVisivel>(extensao: ExtensaoAnima
                 <span class="pessoa-acoes"></span>
             `;
 
-            const fala = el.querySelector<HTMLElement>(".animal-fala")!;
             const botoes = el.querySelector(".pessoa-acoes")!;
             for (const acao of acoes) {
                 const botao = document.createElement("button");
@@ -94,13 +106,7 @@ export function criarAnimalView<T extends AnimalVisivel>(extensao: ExtensaoAnima
                 botao.textContent = acao.rotulo;
                 botao.addEventListener("click", () => {
                     const contexto = contextos.get(el);
-                    if (!contexto?.nome) return;
-                    const texto = capturarFala(contexto, `${contexto.nome}.${acao.chamada}`);
-                    if (!texto) return;
-                    fala.hidden = false;
-                    fala.textContent = texto;
-                    animar(fala, "mudou");
-                    animar(el.querySelector<HTMLElement>(".pessoa-avatar")!, "agindo");
+                    if (contexto) falar(el, contexto, acao.chamada);
                 });
                 botoes.append(botao);
             }
@@ -143,7 +149,7 @@ export function criarAnimalView<T extends AnimalVisivel>(extensao: ExtensaoAnima
     };
 }
 
-const pelo = (a: AnimalVisivel) => [`Pelo ${a.corPelo ?? "?"}`];
+export const pelo = (a: AnimalVisivel) => [`Pelo ${a.corPelo ?? "?"}`];
 const escama = (a: AnimalVisivel) => [`Escamas ${a.corEscama ?? "?"}`];
 const pena = (a: AnimalVisivel) => [`Penas ${a.corPena ?? "?"}`];
 
@@ -190,22 +196,6 @@ export const cachorroView = criarAnimalView({
 });
 export const tartarugaView = criarAnimalView({ emoji: "🐢", titulo: "Tartaruga", cor: "mint", detalhes: escama });
 
-// Aula 13: Lobo e Cachorro. Os botões de "reagir" mostram a sobrecarga: o mesmo método
-// com argumentos de tipos diferentes, cada um com uma reação.
+// Aula 13: o Lobo usa a ficha comum. O Cachorro tem uma view própria, com campos para
+// cada assinatura de reagir(), em cachorro-reagir.ts.
 export const loboView = criarAnimalView({ emoji: "🐺", titulo: "Lobo", cor: "sky", detalhes: pelo });
-export const cachorroReagirView = criarAnimalView({
-    emoji: "🐕",
-    titulo: "Cachorro",
-    cor: "peach",
-    detalhes: pelo,
-    acoes: [
-        { rotulo: 'reagir("Olá")', chamada: 'reagir("Olá")' },
-        { rotulo: 'reagir("Vai embora")', chamada: 'reagir("Vai embora")' },
-        { rotulo: "reagir(9, 30)", chamada: "reagir(9, 30)" },
-        { rotulo: "reagir(20, 0)", chamada: "reagir(20, 0)" },
-        { rotulo: "reagir(true)", chamada: "reagir(true)" },
-        { rotulo: "reagir(false)", chamada: "reagir(false)" },
-        { rotulo: "reagir({ idade: 3, peso: 8 })", chamada: "reagir({ idade: 3, peso: 8 })" },
-        { rotulo: "reagir({ idade: 30, peso: 70 })", chamada: "reagir({ idade: 30, peso: 70 })" },
-    ],
-});
