@@ -70,8 +70,10 @@
                 <code>Canguru</code> é um <code>Mamifero</code>, mas não corre: ele sobrepõe o
                 <code>locomover()</code> para saltar. O <code>Cachorro</code> sobrepõe o
                 <code>emitirSom()</code> para latir. A <code>Tartaruga</code> é um
-                <code>Reptil</code> que anda bem devagar em vez de rastejar. O que não é sobreposto
-                continua vindo da superclasse: o canguru e o cachorro ainda mamam.
+                <code>Reptil</code> que anda bem devagar em vez de rastejar. A <code>Galinha</code>
+                é uma <code>Ave</code> que sobrepõe os três métodos: anda, come milho e cacareja, e
+                ainda acrescenta <code>ciscar()</code>. O que não é sobreposto continua vindo da
+                superclasse: o canguru e o cachorro ainda mamam, e a galinha ainda faz ninho.
             </li>
             <li>
                 <span class="bold">Conclusão</span>: O polimorfismo deixa o código mais flexível e
@@ -113,7 +115,8 @@
         <p class="note">
             No playground, aperte "Locomover" em cada ficha: o botão é o mesmo, a resposta muda. Compare
             <code>m1.locomover()</code> com <code>c1.locomover()</code> e
-            <code>r1.locomover()</code> com <code>t1.locomover()</code>. O exemplo com
+            <code>r1.locomover()</code> com <code>t1.locomover()</code> e
+            <code>a1.locomover()</code> com <code>g1.locomover()</code>. O exemplo com
             <code>forEach</code> chama o mesmo método em todos os animais de uma vez, sem saber a
             classe de nenhum.
         </p>

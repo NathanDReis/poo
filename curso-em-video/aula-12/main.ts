@@ -66,8 +66,12 @@ criarPlayground({
         "k1.emitirSom()",
         "r1.locomover()",
         "t1.locomover()",
-        "[m1, r1, p1, a1, c1, k1, t1].forEach((animal) => animal.locomover())",
+        "a1.locomover()",
+        "g1.locomover()",
+        "[m1, r1, p1, a1, c1, k1, t1, g1].forEach((animal) => animal.locomover())",
         "p1.soltarBolha()",
         "c1.usarBolsa()",
+        "g1.ciscar()",
+        "g1.fazerNinho()",
     ],
 });

@@ -1,7 +1,7 @@
 import { Animal } from "./Animal.ts";
 
 export class Ave extends Animal {
-    private corPena: string ;
+    private corPena: string;
 
     constructor(peso: number, idade: number, corPena: string) {
         super(peso, idade, 2);
