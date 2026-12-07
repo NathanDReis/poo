@@ -1,4 +1,4 @@
-// Representação visual dos animais da aula 12: uma ficha com emoji, peso, idade e membros.
+// Representação visual dos animais das aulas 12 e 13: uma ficha com emoji, peso, idade e membros.
 // Os botões "Locomover", "Alimentar" e "Emitir som" existem em toda ficha, porque os
 // métodos estão em todo Animal. A mensagem que cada um produz depende da classe do
 // objeto: é o polimorfismo aparecendo no palco. A última mensagem fica num balão.
@@ -189,3 +189,23 @@ export const cachorroView = criarAnimalView({
     ],
 });
 export const tartarugaView = criarAnimalView({ emoji: "🐢", titulo: "Tartaruga", cor: "mint", detalhes: escama });
+
+// Aula 13: Lobo e Cachorro. Os botões de "reagir" mostram a sobrecarga: o mesmo método
+// com argumentos de tipos diferentes, cada um com uma reação.
+export const loboView = criarAnimalView({ emoji: "🐺", titulo: "Lobo", cor: "sky", detalhes: pelo });
+export const cachorroReagirView = criarAnimalView({
+    emoji: "🐕",
+    titulo: "Cachorro",
+    cor: "peach",
+    detalhes: pelo,
+    acoes: [
+        { rotulo: 'reagir("Olá")', chamada: 'reagir("Olá")' },
+        { rotulo: 'reagir("Vai embora")', chamada: 'reagir("Vai embora")' },
+        { rotulo: "reagir(9, 30)", chamada: "reagir(9, 30)" },
+        { rotulo: "reagir(20, 0)", chamada: "reagir(20, 0)" },
+        { rotulo: "reagir(true)", chamada: "reagir(true)" },
+        { rotulo: "reagir(false)", chamada: "reagir(false)" },
+        { rotulo: "reagir({ idade: 3, peso: 8 })", chamada: "reagir({ idade: 3, peso: 8 })" },
+        { rotulo: "reagir({ idade: 30, peso: 70 })", chamada: "reagir({ idade: 30, peso: 70 })" },
+    ],
+});
