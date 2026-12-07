@@ -4,6 +4,18 @@ O objetivo deste projeto é consolidar e aprofundar os conhecimentos sobre **Pro
 
 O aprendizado será desenvolvido por meio de estudos teóricos, exemplos práticos, exercícios individuais e um projeto integrador, permitindo compreender não apenas como implementar cada conceito, mas também quando e por que utilizá-lo.
 
+## Status do projeto
+
+O projeto está em andamento. O plano completo está descrito abaixo, mas nem tudo foi feito ainda.
+
+| Parte | Situação |
+|---|---|
+| [`curso-em-video/`](curso-em-video/README.md) | Concluído - as 15 aulas da playlist, com código e playground no navegador |
+| [Módulo 001 - Fundamentos](biblioteca/MODULO-001-fundamentos/README.md) | Em andamento - pastas dos 12 conceitos criadas com modelos a preencher; o conceito 001 já tem referências reunidas |
+| Módulos 002 a 012 | Planejados - apenas o roteiro neste README |
+| Projeto integrador | Planejado - pasta ainda não criada |
+| [`javascript-avancado/`](javascript-avancado/README.md) | Planejado - apenas o plano de estudo |
+
 ## Tecnologias
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg?style=for-the-badge&logo=typescript&logoColor=white)
@@ -420,7 +432,7 @@ A organização do repositório será dividida em duas partes principais: a bibl
     └── progresso.md
 ```
 
-*Observação: a estrutura interna do projeto integrador é uma previsão de organização futura. Ela será implementada e ajustada conforme os módulos de arquitetura forem estudados.*
+*Observação: a árvore acima mostra a organização planejada. Hoje existem apenas `biblioteca/MODULO-001-fundamentos/`, `curso-em-video/` e `javascript-avancado/`; os demais módulos, `projeto-integrador/` e `docs/` ainda serão criados. A estrutura interna do projeto integrador é uma previsão de organização futura. Ela será implementada e ajustada conforme os módulos de arquitetura forem estudados.*
 
 ## Padrão de organização dos conceitos
 
@@ -461,7 +473,7 @@ Um módulo será considerado concluído quando:
 
 ## Referências
 
-As referências utilizadas durante o estudo serão registradas em `docs/referencias.md`, incluindo documentação oficial, livros, artigos e materiais complementares.
+As referências de cada conceito ficam na seção "Referências" do respectivo `teoria.md`. Um arquivo geral `docs/referencias.md`, com documentação oficial, livros, artigos e materiais complementares, ainda será criado.
 
 **Documentação principal:**
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
