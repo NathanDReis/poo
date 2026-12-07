@@ -2087,7 +2087,12 @@
     background: linear-gradient(160deg, color-mix(in srgb, var(--lavender) 55%, var(--surface)), var(--surface) 55%);
 }
 
-.visualizacao-par {
+/* O ingresso tem várias linhas de avaliação, então ocupa a linha inteira do palco. */
+.pg-card:has(.visualizacao) {
+    grid-column: 1 / -1;
+}
+
+.visualizacao-par-objetos {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -2107,7 +2112,6 @@
 
 .visualizacao-seta {
     flex: 1;
-    position: relative;
     color: var(--ink-lavender);
     font-size: 0.75rem;
     font-weight: 700;
@@ -2133,8 +2137,7 @@
     font-size: 0.85rem;
 }
 
-.visualizacao-numeros,
-.visualizacao-acoes {
+.visualizacao-numeros {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -2157,29 +2160,93 @@
     100% { background: var(--surface); transform: scale(1); }
 }
 
-.visualizacao-acoes button {
+/* Uma linha por assinatura de avaliar(). */
+.visualizacao-avaliar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+}
+
+.visualizacao-linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    font-size: 0.85rem;
+}
+
+.visualizacao-assinatura,
+.visualizacao-chamada {
+    flex-basis: 100%;
+    font-size: 0.78rem;
+}
+
+.visualizacao-assinatura {
+    color: var(--ink-lavender);
+    font-weight: 700;
+}
+
+.visualizacao-chamada {
+    color: var(--muted);
+}
+
+.visualizacao-campos {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.visualizacao-par {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.visualizacao-dica {
+    color: var(--muted);
+}
+
+.visualizacao-campos input {
+    width: 4.5rem;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.visualizacao-linha button {
     padding: 4px 10px;
     border: 1px solid var(--line);
     border-radius: 99px;
     background: var(--surface);
     color: var(--text);
     font: inherit;
-    font-size: 0.8rem;
     cursor: pointer;
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.visualizacao-acoes button:hover:not(:disabled) {
+.visualizacao-linha button:hover:not(:disabled) {
     border-color: transparent;
     background: var(--lavender);
 }
 
-.visualizacao-acoes button:focus-visible {
+.visualizacao-campos input:focus-visible,
+.visualizacao-linha button:focus-visible {
     outline: 2px solid var(--ink-lavender);
     outline-offset: 2px;
 }
 
-.visualizacao-acoes button:disabled {
+.visualizacao-linha button:disabled,
+.visualizacao-campos input:disabled {
     cursor: not-allowed;
     opacity: 0.5;
 }
