@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO - Aula 15</title>
+    <link rel="stylesheet" href="../global.css">
+    <link rel="stylesheet" href="../playground/playground.css">
+</head>
+<body>
+
+    <main class="max-width">
+        <a class="back" href="../index.html">← Voltar ao sumário</a>
+
+        <h1>Aula 15 - Exercícios de POO (Parte 3)</h1>
+
+        <p class="opacity bold">
+            Nesta aula, que encerra o curso, o professor Gustavo Guanabara resolve mais 10 questões
+            de concursos sobre POO e completa o projeto da aula 14 com a classe
+            <code>Visualizacao</code>, que liga um gafanhoto a um vídeo.
+        </p>
+
+        <h2>Principais tópicos revisados:</h2>
+
+        <ul>
+            <li>
+                <span class="bold">Polimorfismo</span>: Os dois tipos, sobreposição e sobrecarga, e a
+                diferença entre eles.
+            </li>
+            <li>
+                <span class="bold">Correção conceitual</span>: O professor esclarece a diferença entre
+                polimorfismo e herança. A herança é a relação "é um" entre classes. O polimorfismo é
+                um mesmo método se comportar de formas diferentes.
+            </li>
+            <li>
+                <span class="bold">Classes Abstratas e Métodos Finais</span>: Uma classe abstrata não
+                gera objetos. Um método final não pode ser sobreposto.
+            </li>
+            <li>
+                <span class="bold">Herança e Modificadores de Acesso</span>: O que a subclasse recebe
+                e o que <code>public</code>, <code>protected</code> e <code>private</code> permitem.
+            </li>
+        </ul>
+
+        <h2>Questões do vídeo (com respostas):</h2>
+
+        <p class="opacity">
+            As 10 questões resolvidas pelo professor, com a alternativa correta marcada. Os
+            enunciados e as alternativas foram reescritos a partir do resumo do vídeo, então o texto
+            e a ordem das letras podem não ser os mesmos da prova original.
+        </p>
+
+        <ol class="questoes">
+            <li>
+                <p><span class="bold">Questão 01 (Polimorfismo)</span>: Os dois tipos de polimorfismo estudados no curso são:</p>
+                <ul class="alternativas">
+                    <li>a) herança e encapsulamento.</li>
+                    <li class="correta">b) sobreposição e sobrecarga.</li>
+                    <li>c) agregação e composição.</li>
+                    <li>d) abstração e instanciação.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">b</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 02 (Sobrecarga)</span>: Ocorre sobrecarga quando:</p>
+                <ul class="alternativas">
+                    <li>a) uma subclasse redefine um método da superclasse com a mesma assinatura.</li>
+                    <li class="correta">b) uma mesma classe tem métodos com o mesmo nome e assinaturas diferentes.</li>
+                    <li>c) uma classe herda de mais de uma superclasse.</li>
+                    <li>d) um método é declarado sem implementação.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">b</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 03 (Sobreposição)</span>: Ocorre sobreposição quando:</p>
+                <ul class="alternativas">
+                    <li class="correta">a) uma subclasse substitui um método herdado, mantendo a mesma assinatura.</li>
+                    <li>b) dois métodos da mesma classe têm o mesmo nome e parâmetros diferentes.</li>
+                    <li>c) um atributo privado é acessado por outra classe.</li>
+                    <li>d) um objeto é criado a partir de uma classe abstrata.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">a</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 04 (Polimorfismo e herança)</span>: Sobre a relação entre polimorfismo e herança, assinale a alternativa correta:</p>
+                <ul class="alternativas">
+                    <li>a) Polimorfismo e herança são o mesmo conceito com nomes diferentes.</li>
+                    <li>b) A sobrecarga só existe quando há herança.</li>
+                    <li class="correta">c) A herança define a relação "é um" entre classes. O polimorfismo de sobreposição depende dela, mas é um conceito diferente.</li>
+                    <li>d) O polimorfismo impede que uma classe tenha subclasses.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">c</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 05 (Classe abstrata)</span>: Sobre classes abstratas, é correto afirmar que:</p>
+                <ul class="alternativas">
+                    <li>a) podem ser instanciadas normalmente.</li>
+                    <li class="correta">b) não podem ser instanciadas e servem de modelo para as subclasses.</li>
+                    <li>c) não podem ter subclasses.</li>
+                    <li>d) só podem ter métodos privados.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">b</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 06 (Método abstrato)</span>: Uma subclasse concreta que herda de uma classe abstrata com métodos abstratos:</p>
+                <ul class="alternativas">
+                    <li>a) pode ignorar os métodos abstratos.</li>
+                    <li>b) passa a ser abstrata automaticamente.</li>
+                    <li class="correta">c) é obrigada a implementar os métodos abstratos herdados.</li>
+                    <li>d) não pode ter métodos próprios.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">c</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 07 (Método final)</span>: Um método declarado como <code>final</code>:</p>
+                <ul class="alternativas">
+                    <li>a) não pode ser chamado fora da classe.</li>
+                    <li class="correta">b) não pode ser sobreposto nas subclasses.</li>
+                    <li>c) precisa ser sobreposto em todas as subclasses.</li>
+                    <li>d) é executado automaticamente na criação do objeto.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">b</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 08 (Classe final)</span>: Uma classe declarada como <code>final</code>:</p>
+                <ul class="alternativas">
+                    <li>a) não pode ser instanciada.</li>
+                    <li>b) precisa ser abstrata.</li>
+                    <li class="correta">c) não pode ser herdada, ou seja, não pode ter subclasses.</li>
+                    <li>d) só pode ter atributos públicos.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">c</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 09 (Herança)</span>: Na herança, a subclasse:</p>
+                <ul class="alternativas">
+                    <li class="correta">a) recebe os atributos e os métodos da superclasse e pode acrescentar os seus.</li>
+                    <li>b) recebe apenas os atributos privados da superclasse.</li>
+                    <li>c) não pode ter métodos com o mesmo nome da superclasse.</li>
+                    <li>d) deixa de ser do tipo da superclasse.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">a</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 10 (Modificadores de acesso)</span>: Um atributo <code>protected</code> declarado numa superclasse pode ser acessado:</p>
+                <ul class="alternativas">
+                    <li>a) por qualquer classe do sistema.</li>
+                    <li>b) apenas pela própria classe, sem passar para as subclasses.</li>
+                    <li class="correta">c) pela própria classe e pelas suas subclasses.</li>
+                    <li>d) por nenhuma classe.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">c</span></p>
+            </li>
+        </ol>
+
+        <h2>Projeto prático - Visualização:</h2>
+
+        <p>
+            O projeto da aula 14 ganha a classe <code>Visualizacao</code>, que registra que um
+            gafanhoto assistiu a um vídeo. É uma <span class="bold">agregação</span>: a visualização
+            recebe um gafanhoto e um vídeo que já existem, e eles continuam existindo sem ela.
+        </p>
+
+        <ul>
+            <li>
+                <span class="bold">Atributos</span>: <code>espectador</code> (um
+                <code>Gafanhoto</code>) e <code>filme</code> (um <code>Video</code>).
+            </li>
+            <li>
+                <span class="bold">Construtor</span>: recebe o espectador e o filme. Ao criar a
+                visualização, o vídeo ganha uma visualização e o gafanhoto soma mais um vídeo
+                assistido.
+            </li>
+            <li>
+                <span class="bold"><code>avaliar()</code> com sobrecarga</span>: sem argumento, dá uma
+                nota padrão. Com uma nota, usa a nota. Com uma porcentagem de quanto o vídeo foi
+                assistido, converte em nota. A avaliação do vídeo vira a média das notas.
+            </li>
+            <li>
+                <span class="bold">Desafio do TypeScript</span>: no Java, <code>avaliar(int nota)</code>
+                e <code>avaliar(float porc)</code> são diferentes. No TypeScript, as duas seriam
+                <code>(number)</code>, o mesmo problema do <code>reagir()</code> da aula 13.
+            </li>
+        </ul>
+
+        <p class="note">
+            Os vídeos e os gafanhotos do playground são os mesmos da aula 14. Quando a classe
+            <code>Visualizacao</code> estiver pronta, cada visualização aparece no palco como um
+            ingresso ligando o espectador ao filme. Por ser agregação, avaliar pelo ingresso também
+            muda a ficha do vídeo.
+        </p>
+
+        <p class="note">
+            O professor encerra o curso agradecendo aos apoiadores e patrocinadores e orienta os
+            alunos a seguir com as práticas em Java ou PHP.
+        </p>
+
+        <section id="playground"></section>
+    </main>
+
+</body>
+<script type="module" src="../dist/aula-15/main.js"></script>
+</html>

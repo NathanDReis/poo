@@ -2075,3 +2075,119 @@
         transition: none !important;
     }
 }
+
+/* View: visualizacao (projeto da aula 15). Um ingresso que liga o espectador ao filme. */
+.visualizacao {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border: 2px dashed var(--lavender);
+    border-radius: 16px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--lavender) 55%, var(--surface)), var(--surface) 55%);
+}
+
+.visualizacao-par {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.visualizacao-avatar,
+.visualizacao-filme-icone {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--lavender);
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: 1.4rem;
+}
+
+.visualizacao-seta {
+    flex: 1;
+    position: relative;
+    color: var(--ink-lavender);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.visualizacao-seta::after {
+    content: "";
+    display: block;
+    height: 2px;
+    margin-top: 2px;
+    background: linear-gradient(90deg, var(--lavender), var(--ink-lavender));
+}
+
+.visualizacao-dados {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.visualizacao-filme {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.visualizacao-numeros,
+.visualizacao-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.visualizacao-numeros span {
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 0.82rem;
+}
+
+.visualizacao-numeros span.mudou {
+    animation: visualizacao-mudou 0.8s ease;
+}
+
+@keyframes visualizacao-mudou {
+    0% { background: var(--lavender); transform: scale(1.12); }
+    100% { background: var(--surface); transform: scale(1); }
+}
+
+.visualizacao-acoes button {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.visualizacao-acoes button:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--lavender);
+}
+
+.visualizacao-acoes button:focus-visible {
+    outline: 2px solid var(--ink-lavender);
+    outline-offset: 2px;
+}
+
+.visualizacao-acoes button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .visualizacao,
+    .visualizacao * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
