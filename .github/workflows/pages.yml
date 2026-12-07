@@ -1,0 +1,67 @@
+# Publica o playground do curso-em-video/ no GitHub Pages.
+# O site fica em https://<usuario>.github.io/<repositorio>/, com o sumário na raiz.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Um deploy por vez. Um deploy em andamento não é cancelado por um push novo.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v5
+
+      - name: Instalar o Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar as dependências
+        run: npm ci
+
+      - name: Compilar as aulas
+        run: npm run build:cev
+
+      # Copia só o que o navegador precisa: HTML, CSS, a pasta dist/ e os .ts
+      # (o playground busca as fontes .ts com fetch para mostrar o código original).
+      - name: Montar o site
+        run: |
+          mkdir -p _site
+          rsync -a --prune-empty-dirs \
+            --include='dist/***' \
+            --include='*/' \
+            --include='*.html' \
+            --include='*.css' \
+            --include='*.ts' \
+            --exclude='*' \
+            curso-em-video/ _site/
+
+      - name: Enviar o artefato
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
