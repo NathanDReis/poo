@@ -2,7 +2,20 @@
   "name": "curso-poo",
   "version": "1.0.0",
   "private": true,
-  "description": "Estudos de Programação Orientada a Objetos com TypeScript",
+  "description": "Estudos de Programação Orientada a Objetos com TypeScript: biblioteca de conceitos, aulas do Curso em Vídeo e plano de JavaScript avançado",
+  "keywords": [
+    "poo",
+    "typescript",
+    "javascript",
+    "orientacao-a-objetos",
+    "programacao-orientada-a-objetos",
+    "curso-em-video",
+    "uml",
+    "design-patterns",
+    "solid",
+    "nodejs",
+    "estudos"
+  ],
   "author": "Nathan David Reis",
   "type": "module",
   "engines": {
