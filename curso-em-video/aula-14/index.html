@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO - Aula 14</title>
+    <link rel="stylesheet" href="../global.css">
+</head>
+<body>
+
+    <main class="max-width">
+        <a class="back" href="../index.html">← Voltar ao sumário</a>
+
+        <h1>Aula 14 - Exercícios de POO (Parte 2)</h1>
+
+        <p class="opacity bold">
+            Nesta aula, o professor Gustavo Guanabara resolve 10 questões de concursos públicos da
+            Marinha e da Aeronáutica para consolidar herança e polimorfismo. No final, ele apresenta o
+            projeto prático que será desenvolvido nas últimas aulas do curso.
+        </p>
+
+        <h2>Principais tópicos revisados:</h2>
+
+        <ul>
+            <li>
+                <span class="bold">Construtores</span>: Como se comportam nas classes e o que acontece
+                quando nenhum construtor é declarado.
+            </li>
+            <li>
+                <span class="bold">Herança</span>: Superclasse, subclasse, ancestralidade e
+                descendência, e a relação "é um".
+            </li>
+            <li>
+                <span class="bold">Classes e Métodos Abstratos</span>: Para que servem no design de
+                uma hierarquia de classes.
+            </li>
+            <li>
+                <span class="bold">Modificadores de Acesso</span>: As diferenças entre
+                <code>public</code>, <code>protected</code> e <code>private</code>.
+            </li>
+            <li>
+                <span class="bold">Polimorfismo</span>: Tratar objetos de subclasses diferentes como
+                se fossem da mesma superclasse.
+            </li>
+        </ul>
+
+        <h2>Questões do vídeo (com respostas):</h2>
+
+        <p class="opacity">
+            As 10 questões resolvidas pelo professor, com a alternativa correta marcada. Os
+            enunciados e as alternativas foram reescritos a partir do resumo do vídeo, então a ordem
+            das letras pode não ser a mesma da prova original.
+        </p>
+
+        <ol class="questoes">
+            <li>
+                <p><span class="bold">Questão 01 (Java)</span>: Sobre os construtores na linguagem Java, é correto afirmar que:</p>
+                <ul class="alternativas">
+                    <li>a) o construtor deve ter um nome diferente do nome da classe.</li>
+                    <li class="correta">b) se nenhum construtor for declarado, o compilador fornece um construtor padrão, sem parâmetros.</li>
+                    <li>c) as variáveis de instância não são inicializadas quando a classe não declara um construtor.</li>
+                    <li>d) não existe o conceito de construtor em Java.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">b</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 02 (Marinha 2010)</span>: Para reutilizar software, em vez de criar uma classe do zero, o programador pode indicar que a nova classe deve absorver os membros de uma classe já existente e acrescentar ou modificar o que precisar. Esse conceito é chamado de:</p>
+                <ul class="alternativas">
+                    <li>a) polimorfismo.</li>
+                    <li class="correta">b) herança.</li>
+                    <li>c) encapsulamento.</li>
+                    <li>d) abstração.</li>
+                    <li>e) sobrecarga.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">b</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 03 (Aeronáutica 2011)</span>: Considere a hierarquia de herança <code>Object</code> → <code>Format</code> → <code>NumberFormat</code> → <code>DecimalFormat</code>, em que cada classe herda da anterior. É correto afirmar que:</p>
+                <ul class="alternativas">
+                    <li>a) <code>Format</code> é subclasse de <code>NumberFormat</code>.</li>
+                    <li>b) <code>DecimalFormat</code> é ancestral de <code>NumberFormat</code>.</li>
+                    <li class="correta">c) <code>Format</code> é ancestral de <code>DecimalFormat</code>, e <code>DecimalFormat</code> é descendente de <code>Format</code>.</li>
+                    <li>d) <code>Object</code> é descendente de <code>Format</code>.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">c</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 04 (Marinha)</span>: O propósito de uma classe ________ é fornecer uma superclasse apropriada, a partir da qual outras classes podem herdar e, assim, compartilhar um design comum.</p>
+                <ul class="alternativas">
+                    <li>a) final.</li>
+                    <li>b) concreta.</li>
+                    <li class="correta">c) abstrata.</li>
+                    <li>d) estática.</li>
+                    <li>e) anônima.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">c</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 05 (Aeronáutica)</span>: Um método abstrato é aquele que:</p>
+                <ul class="alternativas">
+                    <li>a) não pode ser sobreposto pelas subclasses.</li>
+                    <li class="correta">b) é declarado, mas não implementado, na classe mãe. A implementação fica a cargo das subclasses.</li>
+                    <li>c) só pode ser chamado pelo construtor da classe.</li>
+                    <li>d) é implementado na classe mãe e não pode ser herdado.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">b</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 06 (Aeronáutica 2010)</span>: Marque V para verdadeiro e F para falso sobre herança:</p>
+                <ul class="alternativas">
+                    <li>( V ) A herança permite basear uma nova classe na definição de uma classe já existente.</li>
+                    <li>( F ) Com a herança, a subclasse não pode sobrepor o comportamento herdado.</li>
+                    <li>( V ) A herança define relações do tipo "é um".</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">V, F, V</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 07 (Aeronáutica 2016)</span>: Em PHP, uma classe declarada com a palavra-chave <code>final</code>, como em <code>final class Animal { }</code>:</p>
+                <ul class="alternativas">
+                    <li>a) não pode ser instanciada.</li>
+                    <li class="correta">b) não pode ter subclasses.</li>
+                    <li>c) não pode ter métodos públicos.</li>
+                    <li>d) precisa ter pelo menos um método abstrato.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">b</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 08 (Marinha 2007)</span>: Sobre os modificadores de acesso, é correto afirmar que o acesso <code>protected</code>:</p>
+                <ul class="alternativas">
+                    <li>a) permite que qualquer classe acesse o membro.</li>
+                    <li>b) restringe o acesso apenas à própria classe, sem passar para as subclasses.</li>
+                    <li class="correta">c) é um nível intermediário entre <code>public</code> e <code>private</code>: o membro pode ser acessado pela própria classe e pelas suas subclasses.</li>
+                    <li>d) impede que o membro seja herdado.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">c</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 09 (Aeronáutica 2016)</span>: Em PHP, o símbolo usado para acessar os atributos e os métodos de um objeto, como em <code>$c1 ___ abrir()</code>, é:</p>
+                <ul class="alternativas">
+                    <li>a) <code>.</code></li>
+                    <li>b) <code>::</code></li>
+                    <li class="correta">c) <code>-&gt;</code></li>
+                    <li>d) <code>=&gt;</code></li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">c</span></p>
+            </li>
+
+            <li>
+                <p><span class="bold">Questão 10 (Marinha)</span>: O conceito que permite escrever programas que processam objetos de classes diferentes, que compartilham a mesma superclasse, como se todos fossem objetos da superclasse, é o:</p>
+                <ul class="alternativas">
+                    <li>a) encapsulamento.</li>
+                    <li>b) agregação.</li>
+                    <li class="correta">c) polimorfismo.</li>
+                    <li>d) acoplamento.</li>
+                </ul>
+                <p class="resposta">Resposta:<span class="resposta-campo">c</span></p>
+            </li>
+        </ol>
+
+        <h2>Projeto prático:</h2>
+
+        <p>
+            Depois das questões, o professor apresenta o diagrama de classes do projeto que será
+            desenvolvido nas aulas finais do curso:
+        </p>
+
+        <ul>
+            <li>
+                <span class="bold"><code>Pessoa</code></span> (abstrata): nome, idade, sexo e
+                experiência, com o método <code>ganharExp()</code>.
+            </li>
+            <li>
+                <span class="bold"><code>Gafanhoto</code></span>: herda de <code>Pessoa</code> e
+                acrescenta login e total de vídeos assistidos, com o método <code>viuMaisUm()</code>.
+            </li>
+            <li>
+                <span class="bold"><code>AcoesVideo</code></span> (interface): os métodos
+                <code>play()</code>, <code>pause()</code> e <code>like()</code>.
+            </li>
+            <li>
+                <span class="bold"><code>Video</code></span>: implementa <code>AcoesVideo</code>, com
+                título, avaliação, visualizações, curtidas e se está reproduzindo.
+            </li>
+        </ul>
+
+        <p class="note">
+            O professor incentiva cada aluno a implementar o diagrama na linguagem de preferência,
+            PHP ou Java, antes de assistir à resolução na aula 14b. Aqui, a implementação será em
+            TypeScript.
+        </p>
+    </main>
+
+</body>
+</html>
