@@ -28,6 +28,38 @@ Cada aula tem duas partes: a teoria (`a`) e a prática em Java (`b`).
 
 A playlist também tem dois vídeos fora das aulas: um convite para apoiar o canal (entre as aulas 02 e 03) e o encerramento do curso, anunciando o curso de Python.
 
+## Java e PHP no TypeScript
+
+Nos vídeos, a prática é em Java e os exemplos e questões aparecem em PHP. Esta tabela mostra como cada conceito foi escrito aqui, e em qual aula ver o código.
+
+| Conceito | Java | PHP | TypeScript (neste repositório) | Aula |
+|---|---|---|---|---|
+| Declarar classe e instanciar | `class Caneta {}` e `new Caneta()` | `class Caneta {}` e `new Caneta()` | `export class Caneta {}` e `new Caneta()` | [02](aula-02/) |
+| Atributo privado | `private double saldo;` | `private $saldo;` | `#saldo: number` até a aula 05; `private _volume: number` da aula 06 em diante (a aula 11 ainda usa `#`) | [03](aula-03/), [06](aula-06/) |
+| Atributo protegido | `protected String nome;` | `protected $nome;` | `protected nome: string` | [10](aula-10/), [12](aula-12/) |
+| Getters e setters | métodos `getSaldo()` e `setSaldo(double s)` | métodos `getSaldo()` e `setSaldo($s)` | acessores `get saldo()` e `set dono(dono: string)`, usados como propriedade: `conta.saldo` | [04](aula-04/), [05](aula-05/) |
+| Construtor | `public ContaBanco() {}` | `function __construct() {}` | `constructor() {}` | [04](aula-04/) |
+| Referência ao próprio objeto | `this.saldo` | `$this->saldo` | `this.#saldo` ou `this._volume` | [03](aula-03/) |
+| Herança | `class Aluno extends Pessoa` e `super(nome)` | `class Aluno extends Pessoa` e `parent::__construct($nome)` | `class Aluno extends Pessoa` e `super(nome, idade, sexo)` | [10](aula-10/) |
+| Interface | `interface Controlador` e `implements Controlador` | `interface Controlador` e `implements Controlador` | `export interface Controlador` e `class ControleRemoto implements Controlador` | [06](aula-06/), [09](aula-09/) |
+| Classe e método abstratos | `abstract class Animal` e `abstract void locomover();` | `abstract class Animal` e `abstract function locomover();` | `abstract class Animal` e `public abstract locomover(): void;` | [11](aula-11/), [12](aula-12/) |
+| Classe e método finais | `final class Bolsista` | `final class Bolsista` | não existe `final`: fica só como convenção, registrada no diagrama | [11](aula-11/diagrama.md) |
+| Sobreposição | `@Override` antes do método | redeclarar o método na subclasse | `public override emitirSom(): void` | [11](aula-11/), [12](aula-12/) |
+| Sobrecarga | vários métodos `reagir(...)`, cada um com seu corpo | não tem | várias assinaturas `reagir(...)` sem corpo e uma implementação que testa os tipos com `typeof` | [13](aula-13/Cachorro.ts), [15](aula-15/Visualizacao.ts) |
+| Testar o tipo do objeto | `a instanceof Pessoa` | `$a instanceof Pessoa` | `a instanceof Pessoa` | [10](aula-10/), [11](aula-11/) |
+| Objeto como texto | `public String toString()` | `function __toString()` | `toString()` existe, mas o repositório não usa: monta o texto com template string `` `${this.nome}` `` | [07](aula-07/) |
+| Imprimir | `System.out.println("Oi");` | `echo "Oi";` | `console.log("Oi")` | todas |
+| Tipos básicos | `String`, `int`, `double`, `boolean` | dinâmicos (dicas opcionais `string`, `int`, `float`, `bool`) | `string`, `number` (inteiro e decimal), `boolean` | [02](aula-02/) |
+| Enum ou valor restrito | `enum Sexo { M, F }` | `enum Sexo` (PHP 8.1) ou constantes | tipo união de literais: `type sexo = "M" \| "F"` | [09](aula-09/), [14](aula-14/Sexo.type.ts) |
+
+Diferenças que mais confundem:
+
+- **Tipagem estrutural.** Em Java, um objeto só é de um tipo se a classe declarar isso. No TypeScript, basta ter o mesmo formato: um objeto literal com os métodos de `Controlador` já é aceito como `Controlador`, mesmo sem `implements`.
+- **`private` só existe na compilação.** O `private` do TypeScript some no JavaScript gerado, e o atributo continua acessível em tempo de execução (por exemplo, no console do navegador). O `#` é privado de verdade, garantido pelo próprio JavaScript.
+- **Sobrecarga com um corpo só.** Em Java, cada versão de `reagir` é um método separado. No TypeScript, as assinaturas servem só para quem chama; existe uma única implementação, que precisa descobrir qual versão foi usada olhando os argumentos.
+- **Getters viram propriedades.** Em Java se chama `conta.getSaldo()`. Aqui, com `get saldo()`, se escreve `conta.saldo`, sem parênteses.
+- **`number` é um tipo só.** Não há `int` nem `double`: se a regra pede um inteiro, é o código que precisa validar (por exemplo, com `Number.isInteger`).
+
 ## Como abrir as aulas
 
 As páginas carregam os arquivos compilados de `dist/`. Na raiz do projeto, rode `npm run build:cev` (ou `npm run dev:cev`) e abra `curso-em-video/index.html` por um servidor local.
