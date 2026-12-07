@@ -1,0 +1,38 @@
+name: Erro no conteúdo
+description: Conceito errado, código que não compila, link quebrado ou erro de digitação.
+title: "[Erro] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar. Quanto mais específico, mais fácil corrigir.
+  - type: input
+    id: local
+    attributes:
+      label: Aula ou conceito
+      description: Caminho do arquivo ou nome da aula ou do conceito.
+      placeholder: "ex.: curso-em-video/aula-06/ControleRemoto.ts"
+    validations:
+      required: true
+  - type: textarea
+    id: errado
+    attributes:
+      label: O que está errado
+      description: Descreva o problema. Se for erro de compilação, cole a mensagem.
+    validations:
+      required: true
+  - type: textarea
+    id: certo
+    attributes:
+      label: O que seria o certo
+      description: Como deveria ficar, na sua opinião.
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Documentação, livro ou artigo que sustenta a correção (opcional).
+      placeholder: "ex.: https://www.typescriptlang.org/docs/"
+    validations:
+      required: false

@@ -1,0 +1,29 @@
+name: Sugestão
+description: Ideia de conteúdo novo ou de melhoria. Discuta aqui antes de abrir um pull request grande.
+title: "[Sugestão] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Este é um repositório de estudos pessoal. Toda sugestão é lida, mas pode não ser adotada.
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: Sugestão
+      description: O que você propõe?
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Por que ajudaria
+      description: Que problema resolve ou o que fica mais claro.
+    validations:
+      required: true
+  - type: input
+    id: local
+    attributes:
+      label: Aula ou conceito relacionado
+      description: Opcional.
+    validations:
+      required: false
