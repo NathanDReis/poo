@@ -302,13 +302,14 @@ code {
     font-weight: 500;
 }
 
-.alternativas li.correta,
+/* A correta só aparece depois que a pessoa abre o gabarito da questão */
+.questoes > li:has(> .gabarito[open]) .alternativas li.correta,
 .alternativas li.marcada {
     background: var(--mint);
     font-weight: 700;
 }
 
-.alternativas li.correta::after,
+.questoes > li:has(> .gabarito[open]) .alternativas li.correta::after,
 .alternativas li.marcada::after {
     content: " ✓";
 }
@@ -320,4 +321,54 @@ code {
 
 .alternativas li.errada::after {
     content: " ✗";
+}
+
+/* Gabarito oculto: a resposta só aparece quando a pessoa pede */
+.questoes > li > .resposta + .gabarito {
+    margin-top: 12px;
+}
+
+.gabarito > summary {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--accent) 45%, var(--surface));
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.gabarito > summary::-webkit-details-marker {
+    display: none;
+}
+
+.gabarito > summary::before {
+    content: "▸ ";
+}
+
+.gabarito[open] > summary::before {
+    content: "▾ ";
+}
+
+.gabarito > summary:hover {
+    background: var(--accent);
+}
+
+.gabarito > summary:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+.gabarito[open] > summary {
+    margin-bottom: 12px;
+}
+
+.gabarito > p:last-child {
+    margin-bottom: 0;
+}
+
+.gabarito > .resposta + p {
+    margin-top: 8px;
 }

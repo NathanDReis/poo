@@ -4,15 +4,17 @@ import { criarPlayground } from "../playground/playground.ts";
 import { pessoaView } from "../playground/views/pessoa.ts";
 import { livroView } from "../playground/views/livro.ts";
 
-// Confere a letra escrita no campo "Resposta" de cada questão com o gabarito
+// Confere a letra escrita no campo "Sua resposta" de cada questão com o gabarito
 // (atributo data-gabarito). Acerto fica verde e erro fica vermelho.
+// A resposta certa fica dentro do <details class="gabarito"> e só aparece quando a pessoa pede.
 
-// As questões do vídeo já vêm com a correta marcada no HTML, então ficam de fora.
+// As questões do vídeo não têm campo para preencher, então ficam de fora.
 const questoes = document.querySelectorAll<HTMLLIElement>(".questoes > li[data-gabarito]");
 
 for (const questao of questoes) {
     const gabarito = questao.dataset.gabarito?.toLowerCase();
-    const letra = questao.querySelector(".resposta-campo")?.textContent?.trim().toLowerCase();
+    // Só o campo fora do <details>, que é o da pessoa.
+    const letra = questao.querySelector(":scope > .resposta .resposta-campo")?.textContent?.trim().toLowerCase();
     if (!letra) continue;
 
     for (const alternativa of questao.querySelectorAll<HTMLLIElement>(".alternativas li")) {
