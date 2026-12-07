@@ -52,7 +52,7 @@ npm run typecheck
 
 As regras comuns ficam em `tsconfig.base.json`. Cada projeto estende essa base com o que precisa:
 
-- `tsconfig.json` (raiz): `biblioteca/` e `projeto-integrador/`. Roda no Node com `tsx`, sem gerar `.js`.
+- `tsconfig.json` (raiz): `biblioteca/` e `projeto-integrador/` (esta pasta ainda será criada). Roda no Node com `tsx`, sem gerar `.js`.
 - `curso-em-video/tsconfig.json`: roda no navegador, com as APIs do DOM, e gera os `.js` em `curso-em-video/dist/`.
 
 As páginas do `curso-em-video/` carregam os arquivos de `dist/`, que não são versionados. Antes de abrir as aulas, compile:
@@ -481,6 +481,14 @@ As referências de cada conceito ficam na seção "Referências" do respectivo `
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
 - [MDN Web Docs - JavaScript](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
 - [Node.js Documentation](https://nodejs.org/docs/latest/api/)
+
+## Contribuindo
+
+Este é um repositório de estudos pessoal, mas correções são bem-vindas. Veja como reportar erros e sugerir mudanças em [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licença
+
+O código está sob a licença [MIT](LICENSE) e os textos sob a [CC BY 4.0](LICENSE-CONTEUDO.md). Os vídeos e o material original do Curso em Vídeo pertencem aos seus autores e não estão incluídos nessas licenças.
 
 ---
 
