@@ -9,7 +9,7 @@ conclusão), com o Node.js da versão registrada em `.nvmrc`.
 ## Pré-requisitos
 
 - Funções, closures e escopo.
-- Objetos, protótipos e classes (Módulo 001 do curso de POO).
+- Objetos, protótipos e classes (Módulo 01 da biblioteca de POO).
 - Callbacks e o básico de Promises.
 
 ## Módulo 001 - Event loop e assincronia

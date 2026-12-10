@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO - 01.03 this e contexto</title>
+    <link rel="stylesheet" href="../../../curso-em-video/global.css">
+    <link rel="stylesheet" href="../../../curso-em-video/playground/playground.css">
+</head>
+<body>
+
+    <main class="max-width">
+        <a class="back" href="../../index.html">← Voltar ao sumário</a>
+
+        <h1>01.03 - <code>this</code> e contexto de execução</h1>
+
+        <p class="opacity bold">
+            No curso em vídeo o <code>this</code> sempre apontou para o objeto certo, porque os
+            métodos eram chamados como <code>objeto.metodo()</code>. Em JavaScript isso não é
+            garantido: o <code>this</code> depende de como a função é chamada.
+        </p>
+
+        <h2>Resumo</h2>
+
+        <ul>
+            <li>
+                <span class="bold">A regra</span>: numa função comum ou num método, o
+                <code>this</code> é decidido na hora da chamada, não onde a função foi escrita.
+            </li>
+            <li>
+                <span class="bold">Os casos</span>:
+                <ul>
+                    <li><code>obj.metodo()</code>: o <code>this</code> é <code>obj</code>.</li>
+                    <li><code>metodo()</code>, chamada solta: <code>undefined</code> em modo estrito, que é o caso de classes e módulos. Em script comum, é o objeto global (<code>window</code>).</li>
+                    <li><code>new Classe()</code>: o objeto que está sendo criado.</li>
+                    <li><code>call</code>, <code>apply</code> e <code>bind</code>: o objeto que você passar.</li>
+                    <li>Arrow function: não tem <code>this</code> próprio e usa o do lugar onde foi criada.</li>
+                </ul>
+            </li>
+            <li>
+                <span class="bold">O problema clássico</span>: passar um método como callback
+                (<code>setInterval(this.tick, 1000)</code>,
+                <code>botao.addEventListener('click', this.salvar)</code>,
+                <code>lista.forEach(obj.metodo)</code>) entrega só a função, sem o objeto. Quem
+                chamar depois decide o <code>this</code>. No <code>setInterval</code> do navegador
+                ele vira <code>window</code>, e o bug é silencioso.
+            </li>
+            <li>
+                <span class="bold">As correções</span>: uma arrow function que embrulha a chamada
+                (<code>() =&gt; this.tick()</code>), o <code>bind</code> no construtor ou um campo
+                com arrow function (<code>tick = () =&gt; { ... }</code>). As duas últimas criam uma
+                função por instância, guardada no próprio objeto e não no protótipo (assunto do
+                tópico 04).
+            </li>
+            <li>
+                <span class="bold">E o TypeScript?</span> Sozinho, ele não avisa quando um método
+                perde o <code>this</code>. A regra <code>unbound-method</code> do typescript-eslint
+                faz essa checagem.
+            </li>
+        </ul>
+
+        <h2>Leituras</h2>
+
+        <ul>
+            <li>
+                <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Operators/this">MDN: this</a>.
+                Todos os casos, inclusive classes e callbacks.
+            </li>
+            <li>
+                <a href="https://javascript.info/object-methods">javascript.info: Object methods, "this"</a> e
+                <a href="https://javascript.info/bind">Function binding</a>.
+                O problema do método perdido e as soluções com arrow function e <code>bind</code>.
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Functions/Arrow_functions">MDN: Arrow functions</a>.
+                Por que elas não têm <code>this</code> próprio.
+            </li>
+            <li>
+                <a href="https://www.typescriptlang.org/docs/handbook/2/classes.html#this-at-runtime-in-classes">TypeScript Handbook: this at Runtime in Classes</a>.
+                Campos com arrow function, os parâmetros <code>this</code> e as vantagens e
+                desvantagens de cada um.
+            </li>
+            <li>
+                <a href="https://typescript-eslint.io/rules/unbound-method/">typescript-eslint: unbound-method</a>.
+                A regra de lint que encontra métodos passados sem o objeto.
+            </li>
+        </ul>
+
+        <h2>Projeto - cronômetro</h2>
+
+        <ol>
+            <li>
+                <code>Cronometro</code> com <code>segundos</code> (começa em 0) e
+                <code>rodando</code>, e os métodos <code>tick()</code> (soma 1 e mostra os segundos
+                com <code>console.log</code>), <code>iniciar()</code>, <code>parar()</code> e
+                <code>zerar()</code>. Guarde o id do <code>setInterval</code> para parar depois.
+            </li>
+            <li>
+                No <code>iniciar()</code>, use primeiro <code>setInterval(this.tick, 1000)</code>.
+                Rode os exemplos e veja o palco e o <code>window.segundos</code>.
+            </li>
+            <li>
+                Corrija com uma arrow function: <code>setInterval(() =&gt; this.tick(), 1000)</code>.
+            </li>
+            <li>
+                Volte para <code>setInterval(this.tick, 1000)</code> e corrija com
+                <code>this.tick = this.tick.bind(this)</code> no construtor.
+            </li>
+            <li>
+                Troque pelo campo <code>tick = () =&gt; { ... }</code>. Em cada versão, rode os
+                exemplos com <code>Object.hasOwn</code> e <code>c.tick === c2.tick</code>.
+            </li>
+        </ol>
+
+        <p class="note">
+            A sua prática com objeto literal, baseada na MDN, está em
+            <code>pratica-objeto-literal.html</code>, nesta pasta. Ela é usada na última pergunta.
+        </p>
+
+        <section id="playground"></section>
+
+        <h2>Perguntas</h2>
+
+        <p class="note">Responda no campo <code>Sua resposta</code> de cada pergunta, direto neste arquivo.</p>
+
+        <ol class="questoes">
+            <li>
+                <p>Na primeira versão, o palco ficou parado em 0. Para onde foram os incrementos, e por quê?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Para <code>window.segundos</code>, que virou <code>NaN</code>
+                        (<code>undefined + 1</code>). O <code>setInterval</code> recebeu só a função
+                        <code>tick</code>, sem o cronômetro, e o navegador a chama com
+                        <code>this</code> igual a <code>window</code>.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Com suas palavras: quem decide o valor de <code>this</code> numa função comum? E numa arrow function?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Numa função comum, quem chama: o objeto antes do ponto, o <code>new</code>,
+                        o <code>call</code> ou <code>bind</code>, ou ninguém. Numa arrow function,
+                        ninguém na hora da chamada: ela usa o <code>this</code> do código em volta,
+                        fixado quando foi criada.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p><code>z()</code> deu erro, mas o <code>setInterval(this.tick, 1000)</code> não deu. Por que a diferença?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        <code>z()</code> é uma chamada solta, e o código de uma classe roda em modo
+                        estrito: o <code>this</code> fica <code>undefined</code>, e ler
+                        <code>this.segundos</code> lança <code>TypeError</code>. O
+                        <code>setInterval</code> não chama solto: ele passa <code>window</code> como
+                        <code>this</code>, então o código funciona no objeto errado sem dar erro.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Das três correções, quais criam uma função por instância? Como você confirmou?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        O <code>bind</code> no construtor e o campo com arrow function. Nos dois,
+                        <code>Object.hasOwn(c, 'tick')</code> dá <code>true</code> e
+                        <code>c.tick === c2.tick</code> dá <code>false</code>: cada objeto tem a
+                        sua cópia. Com a arrow function dentro do <code>iniciar()</code>, o
+                        <code>tick</code> continua só no protótipo, compartilhado por todos, e a
+                        função nova só existe enquanto o cronômetro roda.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Quando um campo com arrow function (<code>tick = () =&gt; {}</code>) é uma má escolha?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Quando o método não é usado como callback, porque cada instância paga uma
+                        função a mais. Também quando uma subclasse precisa sobrescrever o método e
+                        chamar <code>super.tick()</code>: o campo fica no objeto, não no protótipo,
+                        então não há <code>super.tick</code> para chamar.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Na sua prática com objeto literal, <code>pessoa.saudacao()</code> mostra "Oi! Eu sou undefined." Por quê? E o que acontece com <code>const f = pessoa.saudacao; f()</code>?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        O <code>this</code> está certo, o problema é o dado: <code>nome</code> virou
+                        um objeto, e <code>this.nome[0]</code> procura a chave <code>"0"</code>, que
+                        não existe. O certo é <code>this.nome.primeiro</code>. Com <code>f()</code>,
+                        a chamada é solta num script comum (não estrito), então o <code>this</code>
+                        é <code>window</code>. Como <code>window.nome</code> não existe,
+                        <code>this.nome[0]</code> lança <code>TypeError</code>.
+                    </p>
+                </details>
+            </li>
+        </ol>
+    </main>
+
+</body>
+<script type="module" src="../../dist/biblioteca/modulo-01-objetos-no-javascript/03-this-e-contexto/main.js"></script>
+</html>

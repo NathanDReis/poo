@@ -12,12 +12,14 @@ Instruções para agentes que trabalham neste repositório.
 ## Contexto do projeto
 
 - Repositório de estudos de Programação Orientada a Objetos com TypeScript.
-- O `README.md` descreve os 12 módulos do curso e a estrutura de diretórios.
-- A biblioteca de conceitos fica em `biblioteca/MODULO-001-fundamentos/`, com um README por conceito.
-- Cada conceito segue o padrão: `README.md`, `teoria.md`, `exemplos/`, `exercicios/` e `conclusao.md`.
+- O `README.md` dá a visão geral e a estrutura de diretórios. O roteiro dos módulos fica em `biblioteca/README.md`.
+- A biblioteca é a continuação do `curso-em-video/` e não repete o que as aulas já cobriram (a lista está em `biblioteca/README.md`).
+- Cada tópico da biblioteca é uma pasta `biblioteca/modulo-XX-nome/NN-topico/` com `index.html` (resumo, leituras, enunciado do projeto, playground e perguntas com gabarito), `main.ts` e os `.ts` do projeto, que começam vazios para o usuário implementar.
+- As páginas da biblioteca usam o CSS e o playground de `curso-em-video/`. O HTML carrega `../../dist/biblioteca/<modulo>/<topico>/main.js`.
+- As perguntas usam a marcação `ol.questoes` da aula 09: o usuário responde em `.resposta-campo`, e o gabarito fica em `details.gabarito`.
 - Node.js 26.13.1 em `.nvmrc`; dependências e scripts em `package.json`.
-- Comandos úteis: `npm run typecheck` e `npm run exec -- <arquivo.ts>`.
-- TypeScript: regras comuns em `tsconfig.base.json`. O `tsconfig.json` da raiz cobre `biblioteca/` (Node, sem emitir). O `curso-em-video/tsconfig.json` cobre as aulas (navegador, DOM) e emite para `curso-em-video/dist/`.
+- Comandos úteis: `npm run typecheck`, `npm run build:bib` e `npm run dev:bib`.
+- TypeScript: regras comuns em `tsconfig.base.json`. O `biblioteca/tsconfig.json` (navegador, DOM, `rootDir` na raiz) emite para `biblioteca/dist/`. O `curso-em-video/tsconfig.json` (navegador, DOM) emite para `curso-em-video/dist/`.
 - Privado no `curso-em-video/`: até a aula 05 as classes usam `#` (como no JavaScript original). Da aula 06 em diante, usam o `private` do TypeScript.
 - Diagramas de classes ficam em `diagrama.md` na pasta da aula, escritos em Mermaid (`classDiagram`). Atualize o diagrama quando a classe mudar.
 - Imports relativos usam a extensão `.ts` (`import { X } from "./X.ts"`). O `rewriteRelativeImportExtensions` troca para `.js` na compilação.

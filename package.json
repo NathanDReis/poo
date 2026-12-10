@@ -2,7 +2,7 @@
   "name": "curso-poo",
   "version": "1.0.0",
   "private": true,
-  "description": "Estudos de Programação Orientada a Objetos com TypeScript: biblioteca de conceitos, aulas do Curso em Vídeo e plano de JavaScript avançado",
+  "description": "Estudos de Programação Orientada a Objetos com TypeScript: aulas do Curso em Vídeo, biblioteca de tópicos e plano de JavaScript avançado",
   "keywords": [
     "poo",
     "typescript",
@@ -24,7 +24,9 @@
   },
   "scripts": {
     "exec": "tsx",
-    "typecheck": "tsc --noEmit && tsc -p curso-em-video --noEmit",
+    "typecheck": "tsc -p biblioteca --noEmit && tsc -p curso-em-video --noEmit",
+    "build:bib": "tsc -p biblioteca",
+    "dev:bib": "tsc -p biblioteca --watch",
     "build:cev": "tsc -p curso-em-video",
     "dev:cev": "tsc -p curso-em-video --watch"
   },

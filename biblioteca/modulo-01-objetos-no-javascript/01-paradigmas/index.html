@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO - 01.01 Paradigmas</title>
+    <link rel="stylesheet" href="../../../curso-em-video/global.css">
+    <link rel="stylesheet" href="../../../curso-em-video/playground/playground.css">
+</head>
+<body>
+
+    <main class="max-width">
+        <a class="back" href="../../index.html">← Voltar ao sumário</a>
+
+        <h1>01.01 - Paradigmas: procedural, orientado a objetos e funcional</h1>
+
+        <p class="opacity bold">
+            A aula 01 do curso em vídeo mostrou o que é POO e as suas vantagens. Aqui a pergunta é
+            outra: o que muda quando o mesmo problema é resolvido de jeitos diferentes, e quando
+            cada jeito compensa.
+        </p>
+
+        <h2>Resumo</h2>
+
+        <ul>
+            <li>
+                <span class="bold">Paradigma</span>: uma forma de organizar o código e de pensar a
+                solução. Não é a linguagem: JavaScript e TypeScript aceitam vários paradigmas, e
+                um mesmo programa costuma misturar mais de um.
+            </li>
+            <li>
+                <span class="bold">Procedural</span>: os dados ficam separados das funções. Cada
+                função recebe os dados, faz um passo e devolve ou altera o resultado. É direto e
+                fácil de seguir, mas qualquer parte do código pode mexer nos dados, e as regras
+                ficam espalhadas por quem os usa.
+            </li>
+            <li>
+                <span class="bold">Orientado a objetos</span>: dados e comportamento ficam juntos.
+                O objeto controla o próprio estado, que só muda pelos métodos, então as regras
+                ficam perto dos dados que elas protegem. O custo é mais estrutura e mais decisões
+                de modelagem.
+            </li>
+            <li>
+                <span class="bold">Funcional</span>: o programa é uma composição de funções puras,
+                que não alteram nada fora delas e sempre devolvem o mesmo resultado para a mesma
+                entrada. Os dados não mudam: cada passo cria um valor novo, como fazem
+                <code>map</code>, <code>filter</code> e <code>reduce</code>.
+            </li>
+            <li>
+                <span class="bold">Na prática</span>: classes para o que tem estado e regras,
+                funções puras para cálculos e transformações. Uma boa pergunta para decidir é
+                "quem pode mudar este dado?". Se a resposta for "qualquer um", as regras estão
+                desprotegidas.
+            </li>
+        </ul>
+
+        <h2>Leituras</h2>
+
+        <ul>
+            <li>
+                <a href="https://pt.wikipedia.org/wiki/Paradigma_de_programa%C3%A7%C3%A3o">Wikipédia: Paradigma de programação</a>.
+                Visão geral e classificação dos paradigmas.
+            </li>
+            <li>
+                <a href="https://pt.wikipedia.org/wiki/Programa%C3%A7%C3%A3o_procedural">Wikipédia: Programação procedural</a>
+                e <a href="https://pt.wikipedia.org/wiki/Programa%C3%A7%C3%A3o_funcional">Programação funcional</a>.
+                Os dois paradigmas com que a POO mais é comparada.
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming">MDN: Object-oriented programming</a>.
+                Classes, instâncias, herança e encapsulamento, e a seção "OOP and JavaScript" sobre
+                as diferenças do modelo de protótipos.
+            </li>
+            <li>
+                <a href="https://pt.wikipedia.org/wiki/Programa%C3%A7%C3%A3o_orientada_a_objetos#Vantagens_e_limita%C3%A7%C3%B5es">Wikipédia: POO, vantagens e limitações</a>.
+                Críticas e casos em que outras abordagens funcionam melhor.
+            </li>
+            <li>
+                Livro <span class="bold">Clean Code</span>, Robert C. Martin, capítulo 6, "Objects
+                and Data Structures". Quando expor dados e quando esconder atrás de métodos.
+            </li>
+        </ul>
+
+        <h2>Projeto - lista de tarefas duas vezes</h2>
+
+        <p>
+            Implemente a mesma lista de tarefas em dois estilos e compare. Regras: o título não
+            pode ser vazio, e não dá para concluir uma tarefa que não existe. Nos dois casos,
+            quebrar uma regra lança um <code>Error</code>.
+        </p>
+
+        <ol>
+            <li>
+                Em <code>tarefas.ts</code>, a versão procedural: <code>criarLista()</code> devolve
+                um array vazio de <code>Tarefa</code>; <code>adicionar(lista, titulo)</code>,
+                <code>concluir(lista, indice)</code> e <code>pendentes(lista)</code> recebem o array.
+            </li>
+            <li>
+                Em <code>ListaDeTarefas.ts</code>, a versão com classe: um array privado
+                (<code>#tarefas</code>), os métodos <code>adicionar(titulo)</code> e
+                <code>concluir(indice)</code> e os getters <code>pendentes</code> e
+                <code>total</code>.
+            </li>
+            <li>
+                Escreva <code>pendentes</code> com <code>filter</code>, sem laço e sem alterar o
+                array. Esse é o pedaço funcional do projeto.
+            </li>
+            <li>
+                Rode <code>npm run dev:bib</code>, abra esta página e use os exemplos do console.
+                Tente quebrar as regras nas duas versões sem passar pelas funções.
+            </li>
+            <li>
+                Regra nova: no máximo 5 tarefas pendentes. Implemente nas duas versões e repare
+                em quantos lugares precisou mexer.
+            </li>
+        </ol>
+
+        <section id="playground"></section>
+
+        <h2>Perguntas</h2>
+
+        <p class="note">
+            Responda no campo <code>Sua resposta</code> de cada pergunta, direto neste arquivo.
+            Suas anotações do antigo conceito 001-oop estão em <code>anotacoes.md</code>, nesta pasta.
+        </p>
+
+        <ol class="questoes">
+            <li>
+                <p>Na versão procedural, você conseguiu criar uma tarefa com título vazio sem passar por <code>adicionar</code>? E na versão com classe? O que fez a diferença?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Na procedural, sim: <code>dados.push(...)</code> ou
+                        <code>dados[0].titulo = ''</code>. O array é de todo mundo, e a regra só vale
+                        para quem lembra de chamar a função. Na classe, <code>#tarefas</code> só é
+                        acessível pelos métodos, então toda mudança passa pela validação. Atenção: se
+                        <code>pendentes</code> devolver os próprios objetos das tarefas, ainda dá para
+                        alterar uma tarefa por fora. Esse é o assunto do tópico 02.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Com a regra do limite de 5 pendentes, quantos lugares mudaram em cada versão? E num sistema maior, com mais código usando a lista?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Nas duas, a mudança cabe em <code>adicionar</code>. A diferença é a garantia:
+                        na classe, <code>adicionar</code> é o único caminho de entrada, então a regra
+                        vale sempre. Na procedural, todo código que faz <code>push</code> direto no
+                        array escapa da regra, e num sistema maior seria preciso revisar cada lugar
+                        que mexe nos dados.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Em que situação você escolheria a versão procedural em vez da classe?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Quando há poucas regras e um único lugar mexe nos dados: um script curto,
+                        uma transformação linear de dados, uma ferramenta de linha de comando. Nesses
+                        casos a estrutura da classe custa mais do que protege.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>O que caracteriza o estilo funcional, e onde ele apareceu no seu código?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Funções puras (sem efeitos fora delas, mesma entrada gera a mesma saída),
+                        dados que não mudam e composição de funções. Apareceu em
+                        <code>pendentes</code>: o <code>filter</code> cria um array novo sem tocar no
+                        original. Uma classe com métodos funcionais por dentro é comum em TypeScript.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>"A POO serve para representar o mundo real." Você concorda? Use as leituras.</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Em parte. A metáfora ajuda a encontrar as entidades, mas o objetivo é
+                        organizar responsabilidades e proteger o estado, não copiar o mundo. Muitos
+                        objetos úteis não existem no mundo real (<code>ListaDeTarefas</code>, um
+                        validador, um repositório), e copiar o mundo ao pé da letra leva a
+                        hierarquias forçadas.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Nas suas anotações, você listou "confiável, oportuna, manutenível, extensível e reutilizável" como características da POO. São características ou benefícios esperados? Quais seriam as características?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        São benefícios esperados, e nenhum deles é garantido só por usar classes.
+                        Características são o que define o paradigma: objetos reúnem estado e
+                        comportamento, têm identidade própria, se comunicam chamando métodos uns dos
+                        outros e escondem o estado interno.
+                    </p>
+                </details>
+            </li>
+        </ol>
+    </main>
+
+</body>
+<script type="module" src="../../dist/biblioteca/modulo-01-objetos-no-javascript/01-paradigmas/main.js"></script>
+</html>

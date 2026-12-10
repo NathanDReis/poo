@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO - 01.02 Identidade e igualdade</title>
+    <link rel="stylesheet" href="../../../curso-em-video/global.css">
+    <link rel="stylesheet" href="../../../curso-em-video/playground/playground.css">
+</head>
+<body>
+
+    <main class="max-width">
+        <a class="back" href="../../index.html">← Voltar ao sumário</a>
+
+        <h1>01.02 - Identidade, igualdade e cópia de objetos</h1>
+
+        <p class="opacity bold">
+            No curso em vídeo você criou vários objetos com <code>new</code> e guardou objetos em
+            vetores. Aqui o foco é o que a variável guarda de fato, quando dois objetos são "o
+            mesmo" e o que acontece ao copiar.
+        </p>
+
+        <h2>Resumo</h2>
+
+        <ul>
+            <li>
+                <span class="bold">Referência</span>: uma variável de objeto guarda uma referência
+                para o objeto, não o objeto. Atribuir (<code>const c2 = c1</code>) ou passar como
+                argumento copia a referência: os dois nomes passam a apontar para o mesmo objeto.
+                Valores primitivos (número, texto, booleano) são copiados de verdade.
+            </li>
+            <li>
+                <span class="bold">Identidade</span>: cada <code>new</code> cria um objeto distinto.
+                Entre objetos, <code>===</code> e <code>Object.is</code> comparam a identidade: dois
+                objetos com os mesmos dados são diferentes. <code>Set</code>, <code>Map</code> e
+                <code>includes</code> seguem a mesma regra.
+            </li>
+            <li>
+                <span class="bold">Igualdade por valor</span>: precisa ser escrita, num método como
+                <code>igual(outro)</code> que compara os atributos que importam. Faz sentido para
+                objetos de valor, sem identidade própria (dinheiro, data, produto de catálogo).
+                Objetos com identidade, como um cliente ou um pedido, se comparam por um id.
+            </li>
+            <li>
+                <span class="bold">Cópia rasa e profunda</span>: o spread (<code>{...obj}</code>,
+                <code>[...lista]</code>) e o <code>Object.assign</code> copiam só o primeiro nível,
+                e os objetos internos continuam compartilhados. O <code>structuredClone</code> copia
+                tudo, mas só os dados: o resultado é um objeto comum, sem a classe, sem os métodos e
+                sem os campos <code>#</code>.
+            </li>
+            <li>
+                <span class="bold">Vazamento de referência</span>: um getter que devolve o array
+                interno entrega o estado do objeto para quem chamou, que pode alterá-lo sem passar
+                pelos métodos. A solução é devolver uma cópia (cópia defensiva) ou usar objetos que
+                não mudam.
+            </li>
+        </ul>
+
+        <h2>Leituras</h2>
+
+        <ul>
+            <li>
+                <a href="https://javascript.info/object-copy">javascript.info: Object references and copying</a>.
+                A explicação mais direta sobre referência, comparação e cópia.
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness">MDN: Equality comparisons and sameness</a>.
+                <code>==</code>, <code>===</code>, <code>Object.is</code> e a regra usada por
+                <code>Set</code> e <code>Map</code>.
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/en-US/docs/Glossary/Shallow_copy">MDN: Shallow copy</a>,
+                <a href="https://developer.mozilla.org/en-US/docs/Glossary/Deep_copy">Deep copy</a> e
+                <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone">structuredClone</a>.
+                Os dois tipos de cópia e o que o <code>structuredClone</code> não copia.
+            </li>
+            <li>
+                <a href="https://martinfowler.com/bliki/ValueObject.html">Martin Fowler: Value Object</a> e
+                <a href="https://martinfowler.com/bliki/AliasingBug.html">Aliasing Bug</a>.
+                Objetos comparados por valor e o bug de dois nomes para o mesmo objeto.
+            </li>
+        </ul>
+
+        <h2>Projeto - carrinho de compras</h2>
+
+        <ol>
+            <li>
+                <code>Produto</code>: <code>nome</code> e <code>preco</code> recebidos no construtor
+                e somente leitura, e o método <code>igual(outro)</code>, que compara por valor.
+            </li>
+            <li>
+                <code>Carrinho</code>: um array privado <code>#itens</code>,
+                <code>adicionar(produto)</code>, <code>contem(produto)</code> (por valor, usando
+                <code>igual</code>), o getter <code>itens</code> e <code>clonar()</code>, que devolve
+                um carrinho novo com os mesmos produtos.
+            </li>
+            <li>
+                Primeiro, faça o getter <code>itens</code> devolver o próprio <code>#itens</code>.
+                Rode os exemplos até <code>c1.itens.push(...)</code> e veja o que acontece.
+            </li>
+            <li>
+                Depois, corrija o getter para devolver uma cópia e rode os exemplos de novo.
+            </li>
+            <li>
+                Termine com <code>clonar()</code> e <code>structuredClone(c1)</code>, e compare os
+                dois resultados.
+            </li>
+        </ol>
+
+        <section id="playground"></section>
+
+        <h2>Perguntas</h2>
+
+        <p class="note">Responda no campo <code>Sua resposta</code> de cada pergunta, direto neste arquivo.</p>
+
+        <ol class="questoes">
+            <li>
+                <p>Por que <code>p1 === p2</code> dá <code>false</code> se os dados são iguais? O que o <code>===</code> compara quando os dois lados são objetos?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Cada <code>new</code> criou um objeto, e o <code>===</code> entre objetos
+                        compara referências: o resultado só é <code>true</code> se os dois lados
+                        apontarem para o mesmo objeto. Os atributos nem são olhados.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Depois de <code>const c2 = c1</code>, quantos carrinhos existem? Explique o que aconteceu com <code>c1</code> quando você adicionou em <code>c2</code>.</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Um só. A atribuição copiou a referência, então <code>c1</code> e
+                        <code>c2</code> são dois nomes para o mesmo carrinho, e o que se faz por um
+                        aparece no outro. O palco mostra um único card.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Com o getter devolvendo o <code>#itens</code>, o <code>c1.itens.push(...)</code> alterou o carrinho? Por que isso é um problema, se <code>#itens</code> é privado?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Alterou. O <code>#</code> protege o nome do campo, não o objeto: o getter
+                        entregou a referência do array, e quem a recebeu pode alterá-lo sem passar
+                        por <code>adicionar</code> e sem nenhuma validação. Devolver
+                        <code>[...this.#itens]</code> entrega um array novo, e mexer nele não afeta o
+                        carrinho.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>O seu <code>clonar()</code> faz cópia rasa ou profunda? Isso é um problema neste caso?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Rasa, se copiou o array com spread: o carrinho e o array são novos, mas os
+                        produtos são os mesmos objetos. Não é um problema porque
+                        <code>Produto</code> não muda depois de criado. Compartilhar objetos que não
+                        mudam é seguro, e por isso objetos de valor costumam ser imutáveis.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>O que <code>structuredClone(c1)</code> devolveu? O resultado ainda é um <code>Carrinho</code>?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Um objeto comum, vazio (<code>{}</code>) se o carrinho só tiver o <code>#itens</code>. O <code>structuredClone</code> copia só
+                        as propriedades próprias e enumeráveis e não guarda a classe: o resultado não
+                        tem os métodos nem o <code>#itens</code>. Para objetos de classe, quem sabe
+                        se copiar é a própria classe, com um método como <code>clonar()</code>.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p><code>new Set([p1, p2]).size</code> dá 2. Como você guardaria produtos sem repetir os que são iguais por valor?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        O <code>Set</code> compara por referência, então não serve sozinho. Dá para
+                        verificar antes de inserir (<code>lista.some((p) =&gt; p.igual(novo))</code>,
+                        como o <code>contem</code>) ou usar um <code>Map</code> com uma chave de
+                        texto montada a partir do valor, como <code>`${nome}|${preco}`</code>.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p><code>Produto</code> compara por valor. Como você compararia dois objetos <code>Cliente</code>? Qual a diferença entre os dois casos?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Por um identificador (<code>id</code>, CPF). Um cliente continua sendo o
+                        mesmo cliente ainda que mude de nome ou de endereço: ele é uma entidade, com
+                        identidade própria. Um produto de catálogo é definido pelos seus valores:
+                        mudou o preço, é outro valor. Essa distinção volta no módulo de arquitetura,
+                        com entidades e objetos de valor.
+                    </p>
+                </details>
+            </li>
+        </ol>
+    </main>
+
+</body>
+<script type="module" src="../../dist/biblioteca/modulo-01-objetos-no-javascript/02-identidade-e-igualdade/main.js"></script>
+</html>

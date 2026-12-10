@@ -17,6 +17,7 @@ Requer o Node.js indicado em `.nvmrc`.
 npm install
 npm run typecheck   # verifica os tipos de biblioteca/ e curso-em-video/
 npm run build:cev   # compila as aulas para curso-em-video/dist/
+npm run build:bib   # compila a biblioteca para biblioteca/dist/
 ```
 
 Para executar um arquivo: `npm run exec -- <arquivo.ts>`.

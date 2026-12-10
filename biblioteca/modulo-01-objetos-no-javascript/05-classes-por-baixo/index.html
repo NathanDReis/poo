@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO - 01.05 Classes por baixo</title>
+    <link rel="stylesheet" href="../../../curso-em-video/global.css">
+    <link rel="stylesheet" href="../../../curso-em-video/playground/playground.css">
+</head>
+<body>
+
+    <main class="max-width">
+        <a class="back" href="../../index.html">← Voltar ao sumário</a>
+
+        <h1>01.05 - O que <code>class</code> vira em JavaScript</h1>
+
+        <p class="opacity bold">
+            No curso em vídeo você escreveu classes com <code>private</code>, <code>protected</code>,
+            interfaces e classes abstratas, e a nota da aula 06 comparou <code>private</code> e
+            <code>#</code>. Aqui você abre o JavaScript gerado e vê o que sobra de cada recurso.
+        </p>
+
+        <h2>Resumo</h2>
+
+        <ul>
+            <li>
+                <span class="bold">Uma classe é uma função</span>: <code>typeof Pedido</code> é
+                <code>"function"</code>. O corpo do <code>constructor</code> vira o corpo da função,
+                métodos e getters vão para <code>Pedido.prototype</code> e os membros
+                <code>static</code> ficam na própria função. É o que o tópico 04 montou à mão.
+            </li>
+            <li>
+                <span class="bold">Mas não é só atalho</span>: uma classe não pode ser chamada sem
+                <code>new</code>, o código dela roda sempre em modo estrito, os métodos não aparecem
+                em laços como <code>for...in</code> e ela não pode ser usada antes da linha em que
+                foi declarada.
+            </li>
+            <li>
+                <span class="bold">Campos</span> (<code>desconto = 0</code>) são criados em cada
+                instância, logo no começo do construtor (numa subclasse, logo depois do
+                <code>super()</code>).
+            </li>
+            <li>
+                <span class="bold"><code>#</code> e <code>private</code></span>: o <code>#</code> é do
+                JavaScript e existe em execução. O campo não aparece em <code>Object.keys</code>, e
+                acessá-lo de fora da classe é erro de sintaxe. O <code>private</code> é só do
+                TypeScript: vale na checagem de tipos e, no JavaScript, vira uma propriedade comum.
+            </li>
+            <li>
+                <span class="bold">O que o TypeScript apaga e o que ele gera</span>: tipos,
+                interfaces, <code>implements</code>, <code>public</code>, <code>private</code>,
+                <code>protected</code>, <code>readonly</code>, <code>abstract</code> e
+                <code>override</code> somem na compilação. Já o <code>enum</code> vira um objeto, e
+                os parâmetros com modificador no construtor (parameter properties) viram
+                atribuições. A opção <code>erasableSyntaxOnly</code> proíbe esses recursos que geram
+                código, para o arquivo poder rodar direto no Node.js, que só apaga os tipos.
+            </li>
+        </ul>
+
+        <h2>Leituras</h2>
+
+        <ul>
+            <li>
+                <a href="https://javascript.info/class">javascript.info: Class basic syntax</a>.
+                A seção "What is a class?" mostra a classe reescrita como função, e "Not just a syntactic sugar"
+                lista o que a diferencia de uma função comum.
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Classes">MDN: Classes</a>,
+                <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Public_class_fields">Public class fields</a> e
+                <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties">Private properties</a>.
+                Referência completa dos campos públicos e privados.
+            </li>
+            <li>
+                <a href="https://www.typescriptlang.org/docs/handbook/2/classes.html">TypeScript Handbook: Classes</a>.
+                Leia "Member Visibility" (com o quadro "Caveats" sobre <code>private</code> e
+                <code>#</code>) e "Parameter Properties".
+            </li>
+            <li>
+                <a href="https://www.typescriptlang.org/tsconfig/#erasableSyntaxOnly">TSConfig: erasableSyntaxOnly</a> e
+                <a href="https://nodejs.org/api/typescript.html">Node.js: TypeScript</a>.
+                Quais recursos geram código e por que o Node.js não os aceita sem compilar.
+            </li>
+            <li>
+                <a href="https://www.typescriptlang.org/play">TypeScript Playground</a>. Cole uma
+                classe e veja o JavaScript gerado ao lado, trocando o <code>target</code>.
+            </li>
+        </ul>
+
+        <h2>Projeto - pedido</h2>
+
+        <ol>
+            <li>
+                Em <code>Pedido.ts</code>, exporte um <code>enum StatusPedido</code> com
+                <code>Aberto</code> e <code>Pago</code>, e uma interface <code>Pagavel</code> com o
+                método <code>pagar()</code>.
+            </li>
+            <li>
+                <code>Pedido implements Pagavel</code> com: o construtor
+                <code>constructor(public readonly cliente: string)</code>; um contador
+                <code>static #proximoNumero</code> e um <code>readonly numero</code> preenchido por
+                ele; <code>#itens</code> (lista de valores); <code>private desconto = 0</code>;
+                <code>status</code>, que começa em <code>Aberto</code>.
+            </li>
+            <li>
+                Métodos: <code>adicionar(valor)</code>, <code>aplicarDesconto(percentual)</code>
+                (de 0 a 50), o getter <code>total</code> e <code>pagar()</code>, que lança um
+                <code>Error</code> se o pedido estiver vazio.
+            </li>
+            <li>
+                Rode <code>npm run build:bib</code> e compare, no playground, o
+                <code>Pedido.ts</code> com o <code>Pedido.js</code> gerado.
+            </li>
+            <li>
+                Experimente: adicione <code>"erasableSyntaxOnly": true</code> ao
+                <code>biblioteca/tsconfig.json</code>, rode <code>npm run typecheck</code>, anote os
+                erros e tire a opção.
+            </li>
+        </ol>
+
+        <section id="playground"></section>
+
+        <h2>Perguntas</h2>
+
+        <p class="note">Responda no campo <code>Sua resposta</code> de cada pergunta, direto neste arquivo.</p>
+
+        <ol class="questoes">
+            <li>
+                <p>Compare o <code>Pedido.ts</code> com o <code>Pedido.js</code>. O que sumiu e o que apareceu a mais?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Sumiram os tipos, a interface <code>Pagavel</code>, o
+                        <code>implements</code> e os modificadores <code>public</code>,
+                        <code>private</code> e <code>readonly</code>. Apareceram o objeto do
+                        <code>enum</code> e, no construtor, o <code>this.cliente = cliente</code> da
+                        parameter property. O <code>#</code> e o <code>static</code> continuam, porque
+                        são do JavaScript.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>No console, o que você conseguiu fazer com <code>p.desconto</code> e com <code>p.#itens</code>? O que isso diz sobre <code>private</code> e <code>#</code>?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        <code>p.desconto</code> foi lido e alterado sem nenhum aviso, e o total
+                        mudou: em execução é uma propriedade comum. <code>p.#itens</code> deu erro de
+                        sintaxe. O <code>private</code> protege o código que passa pelo compilador;
+                        o <code>#</code> protege também em execução, contra qualquer código.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Em que o <code>enum</code> se transformou? Por que o <code>erasableSyntaxOnly</code> o proíbe, e o que você usaria no lugar?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Num objeto criado por uma função que roda na hora. Como ele gera código, não
+                        dá para só apagá-lo, e quem só remove os tipos, como o Node.js, não sabe o
+                        que fazer com ele. Alternativas: uma união de textos
+                        (<code>type StatusPedido = 'aberto' | 'pago'</code>) ou um objeto
+                        <code>as const</code>.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Onde fica cada parte do <code>Pedido</code>: <code>cliente</code>, <code>desconto</code>, <code>adicionar</code>, <code>total</code> e <code>#proximoNumero</code>? Como você verificou?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        <code>cliente</code> e <code>desconto</code> ficam em cada instância
+                        (aparecem em <code>Object.keys(p)</code>). <code>adicionar</code> e o getter
+                        <code>total</code> ficam em <code>Pedido.prototype</code> (aparecem em
+                        <code>Object.getOwnPropertyNames(Pedido.prototype)</code>).
+                        <code>#proximoNumero</code> fica na própria classe e, por ser
+                        <code>#</code>, não aparece em nenhuma listagem.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Cite três diferenças entre uma classe e uma função construtora escrita à mão, como o <code>Person</code> da sua prática com a MDN.</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        A classe não pode ser chamada sem <code>new</code>
+                        (<code>Pedido('Ana')</code> lança <code>TypeError</code>; <code>Person()</code>
+                        roda e espalha propriedades no <code>window</code>). O código da classe é
+                        sempre estrito. Os métodos da classe não são enumeráveis. E a classe não pode
+                        ser usada antes da declaração, enquanto a função é içada.
+                    </p>
+                </details>
+            </li>
+        </ol>
+    </main>
+
+</body>
+<script type="module" src="../../dist/biblioteca/modulo-01-objetos-no-javascript/05-classes-por-baixo/main.js"></script>
+</html>

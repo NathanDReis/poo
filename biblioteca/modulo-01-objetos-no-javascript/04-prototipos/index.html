@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO - 01.04 Protótipos</title>
+    <link rel="stylesheet" href="../../../curso-em-video/global.css">
+    <link rel="stylesheet" href="../../../curso-em-video/playground/playground.css">
+</head>
+<body>
+
+    <main class="max-width">
+        <a class="back" href="../../index.html">← Voltar ao sumário</a>
+
+        <h1>01.04 - Protótipos e a cadeia de protótipos</h1>
+
+        <p class="opacity bold">
+            Nas aulas 10 e 11 do curso em vídeo, a herança foi feita com <code>extends</code>, como
+            em Java. Por baixo, o JavaScript não tem classes no sentido do Java: tem objetos que
+            apontam para outros objetos. Este tópico mostra esse mecanismo.
+        </p>
+
+        <h2>Resumo</h2>
+
+        <ul>
+            <li>
+                <span class="bold">Protótipo</span>: todo objeto tem um link interno para outro
+                objeto, o seu protótipo (ou para <code>null</code>). Ao ler uma propriedade que o
+                objeto não tem, o JavaScript procura no protótipo, depois no protótipo do
+                protótipo, até chegar em <code>null</code>. Esse caminho é a cadeia de protótipos.
+            </li>
+            <li>
+                <span class="bold">Leitura e escrita</span>: ler sobe a cadeia, escrever não. Uma
+                atribuição cria a propriedade no próprio objeto e esconde (sombreia) a do
+                protótipo, que continua igual para os outros objetos.
+            </li>
+            <li>
+                <span class="bold">Ferramentas</span>: <code>Object.create(proto)</code> cria um
+                objeto com aquele protótipo, <code>Object.getPrototypeOf</code> lê o link,
+                <code>Object.hasOwn</code> diz se a propriedade é do próprio objeto ou herdada, e
+                <code>Object.setPrototypeOf</code> troca o link (é lento e deve ser evitado em
+                código real).
+            </li>
+            <li>
+                <span class="bold">Em classes</span>: métodos e getters ficam em
+                <code>Classe.prototype</code>, compartilhados por todas as instâncias. Campos e o
+                que o construtor atribui ficam em cada instância. O <code>extends</code> liga duas
+                cadeias: <code>Sub.prototype</code> aponta para <code>Base.prototype</code> (métodos
+                de instância) e <code>Sub</code> aponta para <code>Base</code> (membros
+                <code>static</code>).
+            </li>
+            <li>
+                <span class="bold"><code>instanceof</code></span>: não olha qual classe criou o
+                objeto. Ele verifica se <code>Classe.prototype</code> aparece em algum ponto da
+                cadeia do objeto, e por isso pode ser enganado.
+            </li>
+            <li>
+                <span class="bold">Mudanças no protótipo</span>: valem na hora para todos os objetos
+                que herdam dele, inclusive os já criados. É por isso que não se alteram protótipos
+                nativos como <code>Array.prototype</code>.
+            </li>
+        </ul>
+
+        <h2>Leituras</h2>
+
+        <ul>
+            <li>
+                <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain">MDN: Herança e cadeia de protótipos</a>.
+                O texto de referência sobre o assunto, com funções construtoras e classes.
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object_prototypes">MDN: Object prototypes</a>.
+                Introdução mais curta, com exercícios no console.
+            </li>
+            <li>
+                <a href="https://javascript.info/prototype-inheritance">javascript.info: Prototypal inheritance</a> e
+                <a href="https://javascript.info/function-prototype">F.prototype</a>.
+                A cadeia passo a passo e como as funções construtoras a montam.
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Object/create">MDN: Object.create</a> e
+                <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Operators/instanceof">instanceof</a>.
+                As duas ferramentas usadas no projeto.
+            </li>
+        </ul>
+
+        <h2>Projeto - bichos com e sem <code>class</code></h2>
+
+        <ol>
+            <li>
+                Em <code>bichos-sem-classe.ts</code>, sem usar <code>class</code>: um objeto
+                <code>animal</code> com a propriedade <code>som</code> (<code>'...'</code>) e o
+                método <code>apresentar()</code>, que devolve <code>"Rex faz au au"</code>; um objeto
+                <code>cachorro</code> criado com <code>Object.create(animal)</code>, com
+                <code>som</code> igual a <code>'au au'</code>; e as funções
+                <code>criarAnimal(nome)</code> e <code>criarCachorro(nome)</code>, que criam objetos
+                ligados a esses protótipos.
+            </li>
+            <li>
+                Em <code>Bichos.ts</code>, a mesma coisa com <code>class</code>:
+                <code>Animal</code> com <code>nome</code>, o getter <code>som</code> e
+                <code>apresentar()</code>; <code>Cachorro extends Animal</code> sobrescrevendo
+                <code>som</code> e com o método <code>abanarRabo()</code>.
+            </li>
+            <li>
+                Rode os exemplos na ordem e, a cada um, tente prever o resultado antes de executar.
+            </li>
+        </ol>
+
+        <p class="note">
+            A sua prática com a MDN em <code>../03-this-e-contexto/pratica-objeto-literal.html</code>
+            tem duas funções construtoras (<code>Person</code> e <code>Graph</code>). O
+            <code>Graph.prototype = { ... }</code> de lá é a versão antiga do que o
+            <code>class</code> faz hoje.
+        </p>
+
+        <section id="playground"></section>
+
+        <h2>Perguntas</h2>
+
+        <p class="note">Responda no campo <code>Sua resposta</code> de cada pergunta, direto neste arquivo.</p>
+
+        <ol class="questoes">
+            <li>
+                <p>Escreva a cadeia de protótipos de <code>rex</code> até <code>null</code>. Onde está o método <code>apresentar</code>?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        <code>rex</code> → <code>cachorro</code> → <code>animal</code> →
+                        <code>Object.prototype</code> → <code>null</code>. O <code>apresentar</code>
+                        está em <code>animal</code>: <code>Object.hasOwn(rex, 'apresentar')</code> dá
+                        <code>false</code>, e o JavaScript o encontra dois níveis acima.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Depois de <code>rex.som = 'miau'</code>, o Bidu também passou a miar? O que o <code>delete rex.som</code> fez?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Não. A atribuição criou um <code>som</code> no próprio <code>rex</code>, que
+                        esconde o do protótipo só para ele. O <code>cachorro</code> não mudou, então
+                        o Bidu continua com <code>'au au'</code>. O <code>delete</code> removeu a
+                        propriedade própria, e o <code>rex</code> voltou a ler a do protótipo.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>O <code>toby</code> foi criado antes de <code>Animal.prototype.dormir</code> existir, mas <code>toby.dormir()</code> funcionou. Por quê?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        O <code>toby</code> não tem uma cópia dos métodos, só o link para o
+                        protótipo. A busca acontece na hora da chamada, e nessa hora
+                        <code>dormir</code> já estava em <code>Animal.prototype</code>, dentro da
+                        cadeia do <code>toby</code>.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>O que o <code>extends</code> liga? Por que <code>Object.getPrototypeOf(Cachorro).name</code> dá <code>"Animal"</code>?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Duas cadeias. <code>Cachorro.prototype</code> aponta para
+                        <code>Animal.prototype</code>, e é assim que as instâncias herdam os
+                        métodos. E a própria função <code>Cachorro</code> aponta para
+                        <code>Animal</code>, e é assim que os membros <code>static</code> são
+                        herdados. O resultado do exemplo vem dessa segunda cadeia.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Como o <code>instanceof</code> decide o resultado? Por que <code>rex instanceof Animal</code> mudou depois do <code>setPrototypeOf</code>?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Ele sobe a cadeia do objeto procurando <code>Animal.prototype</code>. No
+                        começo, a cadeia do <code>rex</code> não passava por lá. O
+                        <code>setPrototypeOf</code> trocou o link, e o mesmo objeto passou a ser
+                        "instância" de <code>Animal</code> sem ter sido criado pela classe.
+                    </p>
+                </details>
+            </li>
+            <li>
+                <p>Na versão com objetos, o <code>som</code> é uma propriedade comum; na classe, é um getter. Onde cada um fica guardado, e por que na classe não dá para fazer <code>toby.som = 'miau'</code>?</p>
+                <p class="resposta">Sua resposta:<span class="resposta-campo"></span></p>
+                <details class="gabarito">
+                    <summary>Mostrar resposta</summary>
+                    <p>
+                        Nos dois casos ele fica no protótipo (<code>cachorro</code> ou
+                        <code>Cachorro.prototype</code>). Mas um getter sem setter é uma propriedade
+                        só de leitura: a atribuição não cria uma propriedade própria. Ela é ignorada
+                        em silêncio, ou lança <code>TypeError</code> em modo estrito. Um campo
+                        (<code>som = 'au au'</code>) ficaria em cada instância.
+                    </p>
+                </details>
+            </li>
+        </ol>
+    </main>
+
+</body>
+<script type="module" src="../../dist/biblioteca/modulo-01-objetos-no-javascript/04-prototipos/main.js"></script>
+</html>
